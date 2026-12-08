@@ -1,6 +1,8 @@
 import json
 import logging
 import os
+import re
+import threading
 import time
 
 # Process boot time for /health (helps detect stale uvicorn after git pull).
@@ -12,6 +14,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 
+from backend import december_basketball
 from backend.routers import auth, saves, games, sim, billing, support, leagues, internal
 from backend.spa_bundle import spa_dist_bundle_is_stale, spa_dist_dir, spa_frontend_dir, spa_ui_debug_meta
 from systems.playbook_system import (
@@ -44,6 +47,7 @@ def create_app() -> FastAPI:
 
         warn_if_ephemeral_production_data()
         init_db()
+        threading.Thread(target=december_basketball.warm_scores, name="december-scores", daemon=True).start()
 
     @app.exception_handler(OSError)
     async def _oserror_handler(_request: Request, exc: OSError) -> JSONResponse:
@@ -272,6 +276,32 @@ def create_app() -> FastAPI:
     app.include_router(sim.router, prefix="/sim", tags=["sim"])
     app.include_router(leagues.router, prefix="/leagues", tags=["leagues"])
     app.include_router(internal.router, prefix="/internal", tags=["internal"])
+
+    @app.get("/december-boys-basketball/api/teams")
+    def december_boys_teams():
+        return {"teams": december_basketball.list_teams()}
+
+    @app.get("/december-boys-basketball/api/scores")
+    def december_boys_scores():
+        try:
+            payload = december_basketball.december_scores()
+        except Exception:
+            logging.exception("December scores")
+            raise HTTPException(status_code=502, detail="MaxPreps did not answer.")
+        return JSONResponse(payload, headers={"Cache-Control": "no-store"})
+
+    @app.get("/december-boys-basketball/api/team")
+    def december_boys_team(team: str = ""):
+        if not re.fullmatch(r"[\w-]+", team or ""):
+            raise HTTPException(status_code=400, detail="Pick a school from the list.")
+        try:
+            payload = december_basketball.team_schedule(team)
+        except Exception:
+            logging.exception("December team schedule")
+            raise HTTPException(status_code=502, detail="MaxPreps did not answer.")
+        if payload is None:
+            raise HTTPException(status_code=404, detail="That school is not on this board.")
+        return JSONResponse(payload, headers={"Cache-Control": "no-store"})
 
     dist = spa_dist_dir()
     index_html = dist / "index.html"
