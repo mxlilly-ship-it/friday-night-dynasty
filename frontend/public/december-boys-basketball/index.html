@@ -654,6 +654,15 @@
           if (board === "team" && teamSlug === slug) render();
         });
     }
+    function csvDownload() {
+      const line = document.createElement("p");
+      line.className = "count";
+      const link = document.createElement("a");
+      link.href = "/december-boys-basketball/team-schedules.csv";
+      link.textContent = "Download every schedule (CSV)";
+      line.appendChild(link);
+      return line;
+    }
     function renderTeam() {
       document.getElementById("team-label").hidden = false;
       document.getElementById("regions").hidden = true;
@@ -661,7 +670,7 @@
       document.getElementById("heading").textContent = "Team schedule";
       qInput.placeholder = "Find a school";
       qInput.setAttribute("aria-label", "Find a school");
-      document.getElementById("hint").textContent = "Full regular-season schedule from MaxPreps. It refreshes after 2:00 a.m. Eastern. A school with no clean MaxPreps page stays in the list and says so.";
+      document.getElementById("hint").textContent = "Full regular-season schedule from MaxPreps. It refreshes after 2:00 a.m. Eastern. A school with no clean MaxPreps page stays in the list and says so. The CSV is every school on this list, one row per game.";
       document.getElementById("posted-label").textContent = "Schools";
       document.getElementById("cover-label").textContent = "Season";
       document.getElementById("conflict-label").textContent = "Scores land";
@@ -682,6 +691,7 @@
       if (!teamSlug) {
         count.textContent = directory.length + " schools. Pick one for the full regular season.";
         list.replaceChildren();
+        list.appendChild(csvDownload());
         const empty = document.createElement("p");
         empty.className = "empty";
         empty.textContent = "Select a school. The search box narrows the list.";
@@ -708,6 +718,7 @@
       const games = Array.isArray(teamPayload.games) ? teamPayload.games : [];
       count.textContent = "Record " + (teamPayload.record || "0-0") + ". " + games.length + (games.length === 1 ? " game posted." : " games posted.");
       list.replaceChildren();
+      list.appendChild(csvDownload());
       if (teamPayload.note) {
         const note = document.createElement("p");
         note.className = "empty";

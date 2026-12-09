@@ -391,6 +391,22 @@ def create_app() -> FastAPI:
                 )
             raise HTTPException(status_code=404)
 
+        @app.get("/december-boys-basketball/team-schedules.csv")
+        def december_boys_schedule_csv():
+            candidates = [
+                dist / "december-boys-basketball" / "team-schedules.csv",
+                spa_frontend_dir() / "public" / "december-boys-basketball" / "team-schedules.csv",
+            ]
+            for path in candidates:
+                if path.is_file():
+                    return FileResponse(
+                        path,
+                        media_type="text/csv; charset=utf-8",
+                        filename="team-schedules.csv",
+                        headers={"Cache-Control": "no-cache"},
+                    )
+            raise HTTPException(status_code=404)
+
         @app.get("/")
         @app.get("/about")
         @app.get("/privacy")
