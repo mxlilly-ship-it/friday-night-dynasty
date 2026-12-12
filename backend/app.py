@@ -409,6 +409,7 @@ def create_app() -> FastAPI:
 
         @app.get("/")
         @app.get("/about")
+        @app.get("/digest")
         @app.get("/privacy")
         def spa_index():
             """Serve the built React app from frontend/dist (no separate Vite process needed)."""
