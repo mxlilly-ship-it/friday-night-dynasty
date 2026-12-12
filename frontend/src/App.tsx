@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './index.css'
 import './TitleScreen.css'
 import { NewSaveFlow } from './NewSaveFlow'
@@ -1666,58 +1666,6 @@ export default function App({ devNoFirebase = false }: AppProps) {
     }
   }
 
-  async function onLoadSaveClick() {
-    setError('')
-    setScreen('load')
-    await loadBrowserSaveList()
-    if (token) await loadCloudSaves()
-  }
-
-  async function onNewSaveClick() {
-    setError('')
-    if (token && !(await validateSession())) {
-      expireSession()
-      setScreen('new')
-      return
-    }
-    if (token) {
-      await syncBillingAccess()
-    }
-    setScreen('new')
-  }
-
-  async function onPurchaseClick() {
-    setError('')
-    setSuccessMessage('')
-    if (TIP_JAR_URL) {
-      window.open(TIP_JAR_URL, '_blank', 'noopener,noreferrer')
-      return
-    }
-    if (!token) {
-      setScreen('purchase')
-      return
-    }
-    if (!(await validateSession())) {
-      expireSession()
-      setScreen('purchase')
-      return
-    }
-    const status = await refreshBillingStatus()
-    if (status?.entitled) {
-      setSuccessMessage('Your account already has full access.')
-      setScreen('purchase')
-      return
-    }
-    if (status && !status.billing_required) {
-      setSuccessMessage(
-        'The game is free to play. Set VITE_TIP_JAR_URL on the build if you want Tip jar to open a different donation link.',
-      )
-      setScreen('purchase')
-      return
-    }
-    await startCheckout()
-  }
-
   function dismissTipJarAsk() {
     localStorage.setItem(TIP_JAR_ASK_SEEN_KEY, '1')
     setShowTipJarAsk(false)
@@ -2190,22 +2138,6 @@ export default function App({ devNoFirebase = false }: AppProps) {
     setScreen('multiplayer')
   }
 
-  function onMultiplayerClick() {
-    setError('')
-    if (!token) {
-      setScreen('multiplayer')
-      return
-    }
-    void validateSession(token).then((ok) => {
-      if (!ok) {
-        expireSession()
-        setScreen('multiplayer')
-        return
-      }
-      setScreen('multiplayer')
-    })
-  }
-
   function onOpenMultiplayerLeague(league: LeagueListItem) {
     setMpPendingLeague(league)
     setMpPinInput('')
@@ -2365,11 +2297,6 @@ export default function App({ devNoFirebase = false }: AppProps) {
           headers={token ? headers : EMPTY_AUTH_HEADERS}
           onBack={goTitle}
           onOpenLeague={onOpenMultiplayerLeague}
-          onOpenLeagueHub={(league) => {
-            void loadLeagueDashboard(league.league_id, null).catch((e: unknown) =>
-              setError(e instanceof Error ? e.message : 'Failed to open league hub'),
-            )
-          }}
           onCreateLeague={() => setScreen('multiplayer_create')}
         />
         {successMessage ? (
@@ -2763,7 +2690,6 @@ export default function App({ devNoFirebase = false }: AppProps) {
               onReturnToLeagueHub={
                 mpGameContext?.leagueId ? () => void returnToLeagueDashboard() : undefined
               }
-              mpLeagueId={mpGameContext?.leagueId}
               mpCommishLeagueId={
                 mpGameContext?.commishMode ? mpGameContext.leagueId : mpCommishDashboard?.league_id
               }

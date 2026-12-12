@@ -3,7 +3,7 @@ import { LegalDocumentBody } from './LegalDocumentModal'
 import { PRIVACY_POLICY, SUPPORT_CONTACT_EMAIL } from './legalContent'
 import './PublicSitePage.css'
 
-type Page = 'about' | 'privacy'
+type Page = 'about' | 'privacy' | 'digest'
 
 const COPY = {
   about: {
@@ -15,6 +15,11 @@ const COPY = {
     title: 'Privacy Policy — Friday Night Dynasty',
     description:
       'How Friday Night Dynasty collects information, uses cookies, and works with Google AdSense.',
+  },
+  digest: {
+    title: 'Daily Prep Digest — Friday Night Dynasty',
+    description:
+      'Daily prep notes, matchup questions, recruiting watch, and board work from Friday Night Dynasty.',
   },
 } as const
 
@@ -48,6 +53,9 @@ export default function PublicSitePage({ page }: { page: Page }) {
           <a href="/about" aria-current={page === 'about' ? 'page' : undefined}>
             About
           </a>
+          <a href="/digest" aria-current={page === 'digest' ? 'page' : undefined}>
+            Digest
+          </a>
           <a href="/privacy" aria-current={page === 'privacy' ? 'page' : undefined}>
             Privacy
           </a>
@@ -55,7 +63,7 @@ export default function PublicSitePage({ page }: { page: Page }) {
       </header>
 
       <main className="fnd-public-main">
-        {page === 'about' ? <AboutArticle /> : <PrivacyArticle />}
+        {page === 'about' ? <AboutArticle /> : page === 'digest' ? <DigestArticle /> : <PrivacyArticle />}
       </main>
 
       <footer className="fnd-public-footer">
@@ -66,6 +74,7 @@ export default function PublicSitePage({ page }: { page: Page }) {
         <nav aria-label="Site">
           <a href="/">Home</a>
           <a href="/about">About</a>
+          <a href="/digest">Digest</a>
           <a href="/privacy">Privacy</a>
         </nav>
       </footer>
@@ -139,6 +148,145 @@ function AboutArticle() {
           what the site collects and how advertising cookies work.
         </p>
       </section>
+    </article>
+  )
+}
+
+function DigestArticle() {
+  return (
+    <article className="fnd-digest">
+      <p className="fnd-public-kicker">Daily Prep Digest</p>
+      <h1>Today&apos;s board, before the noise gets loud.</h1>
+      <p className="fnd-public-lead">
+        This is the quick-hit prep sheet: what matters, who is moving, and what has to be
+        checked before the lights come on. No mystery. No filler. Do the work before everybody
+        else starts yelling.
+      </p>
+
+      <section className="fnd-digest-hero-card">
+        <h2>Read it in five minutes. Use it all night.</h2>
+        <p>
+          Open this before practice notes, radio hits, film reviews, or kickoff previews. It
+          keeps the board honest and points you toward the questions that actually decide games.
+        </p>
+      </section>
+
+      <section>
+        <h2>The daily board</h2>
+        <div className="fnd-digest-grid">
+          <DigestCard
+            label="First whistle"
+            title="The offensive line checks tell the truth early."
+            copy="If the front five survives the first two series without help, the whole play sheet opens up. If not, everybody in the stadium knows what comes next."
+          />
+          <DigestCard
+            label="Practice note"
+            title="Special teams reps are not optional today."
+            copy="Hidden yards become loud yards on Friday. Punt protection, coverage lanes, hands team. Boring stuff until it wins the game."
+          />
+          <DigestCard
+            label="Film queue"
+            title="Watch the second-level fits, not just the tackles."
+            copy="The box score will credit the finish. The digest is watching who made the gap wrong in the first place."
+          />
+        </div>
+      </section>
+
+      <section>
+        <h2>Recruiting watch</h2>
+        <div className="fnd-recruit-list">
+          <RecruitNote
+            name="Carter McClain"
+            school="Riverside"
+            classYear="2027"
+            size="6-2, 205"
+            traits="Long-strider with real downhill speed and the frame to grow into an every-down linebacker."
+            work="Needs cleaner redirect angles when the ball cuts back behind him."
+          />
+          <RecruitNote
+            name="Malik Benton"
+            school="North Valley"
+            classYear="2026"
+            size="5-11, 175"
+            traits="Loose hips, fast trigger, and enough burst to turn a bubble screen into a bad idea."
+            work="Still has to prove he can stack physical releases snap after snap."
+          />
+          <RecruitNote
+            name="Owen Harless"
+            school="Elk Ridge"
+            classYear="2028"
+            size="6-4, 245"
+            traits="Big young tackle prospect with reach, grip strength, and the mean streak coaches do not have to fake."
+            work="Pad level climbs late in drives. That is normal. It still has to get fixed."
+          />
+        </div>
+      </section>
+
+      <section>
+        <h2>Game watch</h2>
+        <ul className="fnd-digest-list">
+          <li>Can the favorite run the ball when the defense knows it is coming?</li>
+          <li>Which QB handles third-and-long without chasing a hero throw?</li>
+          <li>Does the underdog steal a possession with pressure, tempo, or a special teams swing?</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Prep checklist</h2>
+        <ul className="fnd-digest-list fnd-digest-checklist">
+          <li>Update the board after morning attendance and injury notes.</li>
+          <li>Clip two plays per featured recruit: one trait, one need-work rep.</li>
+          <li>Confirm weather, field surface, kickoff time, and travel quirks.</li>
+          <li>Write the one question each contender has to answer tonight.</li>
+        </ul>
+      </section>
+    </article>
+  )
+}
+
+function DigestCard({ label, title, copy }: { label: string; title: string; copy: string }) {
+  return (
+    <article className="fnd-digest-card">
+      <p>{label}</p>
+      <h3>{title}</h3>
+      <span>{copy}</span>
+    </article>
+  )
+}
+
+function RecruitNote({
+  name,
+  school,
+  classYear,
+  size,
+  traits,
+  work,
+}: {
+  name: string
+  school: string
+  classYear: string
+  size: string
+  traits: string
+  work: string
+}) {
+  return (
+    <article className="fnd-recruit-note">
+      <div>
+        <h3>{name}</h3>
+        <p>
+          {school} / {classYear} / {size}
+        </p>
+      </div>
+      <dl>
+        <div>
+          <dt>Traits</dt>
+          <dd>{traits}</dd>
+        </div>
+        <div>
+          <dt>Need-work note</dt>
+          <dd>{work}</dd>
+        </div>
+      </dl>
     </article>
   )
 }

@@ -5,10 +5,11 @@ import App from './App.tsx'
 import PublicSitePage from './PublicSitePage.tsx'
 import { configFromImportMeta, initFirebase } from './firebase.js'
 
-function publicPageKind(): 'about' | 'privacy' | null {
+function publicPageKind(): 'about' | 'privacy' | 'digest' | null {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   if (path === '/about') return 'about'
   if (path === '/privacy') return 'privacy'
+  if (path === '/digest') return 'digest'
   return null
 }
 
