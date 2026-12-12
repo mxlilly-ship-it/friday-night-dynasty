@@ -130,8 +130,7 @@
 }
 
 .fnd-digest-hero-card,
-.fnd-digest-card,
-.fnd-recruit-note {
+.fnd-digest-card {
   border: 1px solid rgba(201, 168, 76, 0.28);
   background:
     linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(255, 255, 255, 0.03)),
@@ -144,20 +143,30 @@
   border-radius: 18px;
 }
 
-.fnd-digest-grid,
-.fnd-recruit-list {
+.fnd-digest-meta {
+  margin-top: 0.9rem;
+  font-family: 'Oswald', system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.fnd-digest-feed {
   display: grid;
   gap: 1rem;
 }
 
-.fnd-digest-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.fnd-digest-card,
-.fnd-recruit-note {
+.fnd-digest-card {
   border-radius: 16px;
   padding: 1rem;
+}
+
+.fnd-digest-card--hit {
+  border-color: rgba(232, 201, 110, 0.64);
+  background:
+    linear-gradient(135deg, rgba(232, 201, 110, 0.18), rgba(255, 255, 255, 0.04)),
+    rgba(255, 255, 255, 0.045);
 }
 
 .fnd-digest-card p {
@@ -169,8 +178,7 @@
   color: var(--gold-light);
 }
 
-.fnd-digest-card h3,
-.fnd-recruit-note h3 {
+.fnd-digest-card h3 {
   margin: 0 0 0.55rem;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.35rem;
@@ -178,46 +186,39 @@
   color: var(--cream);
 }
 
-.fnd-digest-card span,
-.fnd-recruit-note dd {
+.fnd-digest-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fnd-digest-card h3 a:hover {
+  color: var(--gold-light);
+}
+
+.fnd-digest-card > span {
   display: block;
   font-size: 1.08rem;
   line-height: 1.55;
   color: rgba(245, 240, 232, 0.82);
 }
 
-.fnd-recruit-note {
-  display: grid;
+.fnd-digest-tags {
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+  margin-top: 0.9rem;
 }
 
-.fnd-recruit-note > div > p {
-  margin: 0;
+.fnd-digest-tags span {
+  display: inline-flex;
+  border: 1px solid rgba(232, 201, 110, 0.34);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
   font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.fnd-recruit-note dl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0;
-}
-
-.fnd-recruit-note dt {
-  margin: 0 0 0.25rem;
-  font-family: 'Oswald', system-ui, sans-serif;
-  font-size: 0.74rem;
-  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-light);
-}
-
-.fnd-recruit-note dd {
-  margin: 0;
 }
 
 .fnd-digest-list {
@@ -230,8 +231,27 @@
   padding-left: 0.15rem;
 }
 
-.fnd-digest-checklist {
-  list-style: square;
+.fnd-digest-link-list a {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fnd-digest-link-list span {
+  color: rgba(245, 240, 232, 0.68);
+}
+
+.fnd-digest-state {
+  border: 1px solid rgba(201, 168, 76, 0.24);
+  border-radius: 14px;
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.fnd-digest-state--error {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fecaca;
 }
 
 .fnd-public-legal .legal-modal-effective,
@@ -283,8 +303,7 @@
     padding-top: 1.6rem;
   }
 
-  .fnd-digest-grid,
-  .fnd-recruit-note dl {
-    grid-template-columns: 1fr;
+  .fnd-digest-tags {
+    gap: 0.5rem;
   }
 }

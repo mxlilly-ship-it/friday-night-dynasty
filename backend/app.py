@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from backend import december_basketball
+from backend.prep_digest import get_prep_digest
 from backend.routers import auth, saves, games, sim, billing, support, leagues, internal
 from backend.spa_bundle import spa_dist_bundle_is_stale, spa_dist_dir, spa_frontend_dir, spa_ui_debug_meta
 from systems.playbook_system import (
@@ -258,6 +259,14 @@ def create_app() -> FastAPI:
             "billing_required": billing_required(),
             "platform_owner_configured": platform_owner_emails_configured(),
         }
+
+    @app.get("/prep-digest")
+    def prep_digest_route():
+        """Public WV prep digest feed for the Coalfields Wire page."""
+        return JSONResponse(
+            get_prep_digest(),
+            headers={"Cache-Control": "public, max-age=120, stale-while-revalidate=480"},
+        )
 
     @app.get("/_fnd/ui-meta")
     def fnd_ui_meta():

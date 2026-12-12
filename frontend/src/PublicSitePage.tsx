@@ -1,9 +1,40 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { LegalDocumentBody } from './LegalDocumentModal'
 import { PRIVACY_POLICY, SUPPORT_CONTACT_EMAIL } from './legalContent'
 import './PublicSitePage.css'
 
 type Page = 'about' | 'privacy' | 'digest'
+
+type PrepDigestItem = {
+  title: string
+  url: string
+  source: string
+  published: string
+  summary: string
+  is_coalfields: boolean
+  coalfields_matches: string[]
+}
+
+type PrepDigestSource = {
+  name: string
+  url: string
+  feed_url: string
+  status: string
+  items_found: number
+  error?: string | null
+}
+
+type PrepDigestPayload = {
+  generated_at: string
+  window_days: number
+  cache: { status: string; seconds: number }
+  sources: PrepDigestSource[]
+  coalfields_terms: string[]
+  items: PrepDigestItem[]
+  manual_checks: { name: string; url: string }[]
+}
+
+const PUBLIC_API_BASE = import.meta.env.DEV ? '/api' : ''
 
 const COPY = {
   about: {
@@ -17,9 +48,9 @@ const COPY = {
       'How Friday Night Dynasty collects information, uses cookies, and works with Google AdSense.',
   },
   digest: {
-    title: 'Daily Prep Digest — Friday Night Dynasty',
+    title: 'Coalfields Wire Daily Prep Digest — Friday Night Dynasty',
     description:
-      'Daily prep notes, matchup questions, recruiting watch, and board work from Friday Night Dynasty.',
+      'West Virginia prep news from the last 12 days, coalfields markers, and manual Facebook checks.',
   },
 } as const
 
@@ -54,7 +85,7 @@ export default function PublicSitePage({ page }: { page: Page }) {
             About
           </a>
           <a href="/digest" aria-current={page === 'digest' ? 'page' : undefined}>
-            Digest
+            WV Prep
           </a>
           <a href="/privacy" aria-current={page === 'privacy' ? 'page' : undefined}>
             Privacy
@@ -74,7 +105,7 @@ export default function PublicSitePage({ page }: { page: Page }) {
         <nav aria-label="Site">
           <a href="/">Home</a>
           <a href="/about">About</a>
-          <a href="/digest">Digest</a>
+          <a href="/digest">WV Prep</a>
           <a href="/privacy">Privacy</a>
         </nav>
       </footer>
@@ -153,142 +184,155 @@ function AboutArticle() {
 }
 
 function DigestArticle() {
+  const [digest, setDigest] = useState<PrepDigestPayload | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+    fetch(`${PUBLIC_API_BASE}/prep-digest`, { headers: { Accept: 'application/json' } })
+      .then(async (response) => {
+        if (!response.ok) {
+          const text = await response.text()
+          throw new Error(text || `Prep digest failed (${response.status})`)
+        }
+        return response.json() as Promise<PrepDigestPayload>
+      })
+      .then((payload) => {
+        if (!cancelled) setDigest(payload)
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Could not load the prep digest.')
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const coalfieldsItems = digest?.items.filter((item) => item.is_coalfields) ?? []
+  const otherItems = digest?.items.filter((item) => !item.is_coalfields) ?? []
+
   return (
     <article className="fnd-digest">
-      <p className="fnd-public-kicker">Daily Prep Digest</p>
-      <h1>Today&apos;s board, before the noise gets loud.</h1>
+      <p className="fnd-public-kicker">Coalfields Wire</p>
+      <h1>Daily prep digest</h1>
       <p className="fnd-public-lead">
-        This is the quick-hit prep sheet: what matters, who is moving, and what has to be
-        checked before the lights come on. No mystery. No filler. Do the work before everybody
-        else starts yelling.
+        West Virginia prep stories from the last 12 days, pulled into one board and marked when
+        coalfields names show up. Some Facebook pages still need a human check. That sounds so
+        stupid, right? It is. Facebook makes it that way.
       </p>
 
       <section className="fnd-digest-hero-card">
-        <h2>Read it in five minutes. Use it all night.</h2>
+        <h2>Read it fast. Chase what matters.</h2>
         <p>
-          Open this before practice notes, radio hits, film reviews, or kickoff previews. It
-          keeps the board honest and points you toward the questions that actually decide games.
+          The API reuses a pull for 10 minutes, so reloads do not hammer small-town news sites.
+          Open the links, verify the Facebook list by hand, and keep the board moving.
         </p>
+        {digest ? (
+          <p className="fnd-digest-meta">
+            Updated {formatDigestDate(digest.generated_at)} / {digest.items.length} stories / cache{' '}
+            {digest.cache.status}
+          </p>
+        ) : null}
       </section>
 
       <section>
-        <h2>The daily board</h2>
-        <div className="fnd-digest-grid">
-          <DigestCard
-            label="First whistle"
-            title="The offensive line checks tell the truth early."
-            copy="If the front five survives the first two series without help, the whole play sheet opens up. If not, everybody in the stadium knows what comes next."
-          />
-          <DigestCard
-            label="Practice note"
-            title="Special teams reps are not optional today."
-            copy="Hidden yards become loud yards on Friday. Punt protection, coverage lanes, hands team. Boring stuff until it wins the game."
-          />
-          <DigestCard
-            label="Film queue"
-            title="Watch the second-level fits, not just the tackles."
-            copy="The box score will credit the finish. The digest is watching who made the gap wrong in the first place."
-          />
+        <h2>Coalfields hits</h2>
+        {loading ? <DigestState copy="Pulling the board now." /> : null}
+        {error ? <DigestState copy={error} tone="error" /> : null}
+        {!loading && !error && coalfieldsItems.length === 0 ? (
+          <DigestState copy="No coalfields matches in the current 12-day pull. That is a note, not a failure." />
+        ) : null}
+        <div className="fnd-digest-feed">
+          {coalfieldsItems.map((item) => (
+            <DigestStory key={item.url} item={item} />
+          ))}
         </div>
       </section>
 
       <section>
-        <h2>Recruiting watch</h2>
-        <div className="fnd-recruit-list">
-          <RecruitNote
-            name="Carter McClain"
-            school="Riverside"
-            classYear="2027"
-            size="6-2, 205"
-            traits="Long-strider with real downhill speed and the frame to grow into an every-down linebacker."
-            work="Needs cleaner redirect angles when the ball cuts back behind him."
-          />
-          <RecruitNote
-            name="Malik Benton"
-            school="North Valley"
-            classYear="2026"
-            size="5-11, 175"
-            traits="Loose hips, fast trigger, and enough burst to turn a bubble screen into a bad idea."
-            work="Still has to prove he can stack physical releases snap after snap."
-          />
-          <RecruitNote
-            name="Owen Harless"
-            school="Elk Ridge"
-            classYear="2028"
-            size="6-4, 245"
-            traits="Big young tackle prospect with reach, grip strength, and the mean streak coaches do not have to fake."
-            work="Pad level climbs late in drives. That is normal. It still has to get fixed."
-          />
+        <h2>Statewide prep pull</h2>
+        <div className="fnd-digest-feed">
+          {otherItems.map((item) => (
+            <DigestStory key={item.url} item={item} />
+          ))}
         </div>
       </section>
 
       <section>
-        <h2>Game watch</h2>
-        <ul className="fnd-digest-list">
-          <li>Can the favorite run the ball when the defense knows it is coming?</li>
-          <li>Which QB handles third-and-long without chasing a hero throw?</li>
-          <li>Does the underdog steal a possession with pressure, tempo, or a special teams swing?</li>
+        <h2>Manual Facebook check</h2>
+        <ul className="fnd-digest-list fnd-digest-link-list">
+          {(digest?.manual_checks ?? []).map((page) => (
+            <li key={page.url}>
+              <a href={page.url} target="_blank" rel="noopener noreferrer">
+                {page.name}
+              </a>
+            </li>
+          ))}
         </ul>
       </section>
 
       <section>
-        <h2>Prep checklist</h2>
-        <ul className="fnd-digest-list fnd-digest-checklist">
-          <li>Update the board after morning attendance and injury notes.</li>
-          <li>Clip two plays per featured recruit: one trait, one need-work rep.</li>
-          <li>Confirm weather, field surface, kickoff time, and travel quirks.</li>
-          <li>Write the one question each contender has to answer tonight.</li>
+        <h2>Sources</h2>
+        <ul className="fnd-digest-list fnd-digest-link-list">
+          {(digest?.sources ?? []).map((source) => (
+            <li key={source.feed_url}>
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.name}
+              </a>{' '}
+              <span>
+                {source.status === 'ok'
+                  ? `${source.items_found} recent`
+                  : `needs check${source.error ? `: ${source.error}` : ''}`}
+              </span>
+            </li>
+          ))}
         </ul>
       </section>
     </article>
   )
 }
 
-function DigestCard({ label, title, copy }: { label: string; title: string; copy: string }) {
+function DigestStory({ item }: { item: PrepDigestItem }) {
   return (
-    <article className="fnd-digest-card">
-      <p>{label}</p>
-      <h3>{title}</h3>
-      <span>{copy}</span>
+    <article className={item.is_coalfields ? 'fnd-digest-card fnd-digest-card--hit' : 'fnd-digest-card'}>
+      <p>
+        {item.source} / {formatDigestDate(item.published)}
+      </p>
+      <h3>
+        <a href={item.url} target="_blank" rel="noopener noreferrer">
+          {item.title}
+        </a>
+      </h3>
+      {item.summary ? <span>{item.summary}</span> : null}
+      {item.coalfields_matches.length ? (
+        <div className="fnd-digest-tags">
+          {item.coalfields_matches.map((match) => (
+            <span key={match}>{match}</span>
+          ))}
+        </div>
+      ) : null}
     </article>
   )
 }
 
-function RecruitNote({
-  name,
-  school,
-  classYear,
-  size,
-  traits,
-  work,
-}: {
-  name: string
-  school: string
-  classYear: string
-  size: string
-  traits: string
-  work: string
-}) {
-  return (
-    <article className="fnd-recruit-note">
-      <div>
-        <h3>{name}</h3>
-        <p>
-          {school} / {classYear} / {size}
-        </p>
-      </div>
-      <dl>
-        <div>
-          <dt>Traits</dt>
-          <dd>{traits}</dd>
-        </div>
-        <div>
-          <dt>Need-work note</dt>
-          <dd>{work}</dd>
-        </div>
-      </dl>
-    </article>
-  )
+function DigestState({ copy, tone = 'muted' }: { copy: string; tone?: 'muted' | 'error' }) {
+  return <p className={tone === 'error' ? 'fnd-digest-state fnd-digest-state--error' : 'fnd-digest-state'}>{copy}</p>
+}
+
+function formatDigestDate(value: string): string {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(date)
 }
 
 function PrivacyArticle() {
