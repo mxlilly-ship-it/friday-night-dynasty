@@ -10,7 +10,6 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any
-from zoneinfo import ZoneInfo
 
 import httpx
 
@@ -161,11 +160,71 @@ NON_PREP_TERMS: tuple[str, ...] = (
     "wvu",
 )
 
-SCORE_CHECKS: tuple[dict[str, str], ...] = (
-    {"name": "December boys basketball board", "url": "/december-boys-basketball"},
-    {"name": "MaxPreps West Virginia basketball", "url": "https://www.maxpreps.com/wv/basketball/scores/"},
-    {"name": "WVSSAC", "url": "https://www.wvssac.org/"},
-)
+REGION_TERMS: dict[str, tuple[str, ...]] = {
+    "Coalfields": COALFIELDS_TERMS,
+    "Southeast": (
+        "bluefield",
+        "greenbrier",
+        "greenbrier east",
+        "greenbrier west",
+        "james monroe",
+        "mercer",
+        "monroe",
+        "mount view",
+        "nicholas county",
+        "pikeview",
+        "princeton",
+        "raleigh",
+        "shady spring",
+        "summers county",
+        "woodrow wilson",
+    ),
+    "Southwest": (
+        "boone",
+        "cabell midland",
+        "chapmanville",
+        "charleston",
+        "huntington",
+        "kanawha",
+        "lincoln county",
+        "logan",
+        "man",
+        "mingo",
+        "mingo central",
+        "nitro",
+        "poca",
+        "scott",
+        "south charleston",
+        "st. albans",
+        "tug valley",
+        "wayne",
+        "williamson",
+    ),
+    "Northwest": (
+        "bridgeport",
+        "clarksburg",
+        "doddridge",
+        "fairmont",
+        "morgantown",
+        "north marion",
+        "parkersburg",
+        "st. marys",
+        "wheeling",
+        "williamstown",
+    ),
+    "Northeast": (
+        "berkeley springs",
+        "east hardy",
+        "elkins",
+        "hampshire",
+        "hedgesville",
+        "jefferson",
+        "martinsburg",
+        "moorefield",
+        "spring mills",
+        "washington",
+    ),
+}
 
 _CACHE_LOCK = threading.Lock()
 _CACHE: dict[str, Any] | None = None
@@ -228,78 +287,9 @@ def _build_prep_digest() -> dict[str, Any]:
             for source in PREP_NEWS_SOURCES
         ],
         "coalfields_terms": sorted({term.title() for term in COALFIELDS_TERMS}),
+        "regions": list(REGION_TERMS.keys()),
         "items": items,
-        "basketball": _basketball_digest(),
         "manual_checks": list(FACEBOOK_CHECKS),
-    }
-
-
-def _basketball_digest() -> dict[str, Any]:
-    try:
-        from backend import december_basketball
-
-        scores_payload = december_basketball.december_scores()
-        score_map = scores_payload.get("scores", {}) if isinstance(scores_payload, dict) else {}
-        games = december_basketball.clean_games()
-        eastern = datetime.now(timezone.utc).astimezone(ZoneInfo("America/New_York"))
-        today = eastern.day if eastern.month == 12 and eastern.year == 2026 else 12
-
-        window_games = [
-            _basketball_game_row(game, score_map)
-            for game in games
-            if today - 2 <= int(game.get("d", 0) or 0) <= today + 1
-        ]
-        score_rows = [row for row in window_games if row.get("score")]
-        spotlight_rows = [
-            row
-            for row in window_games
-            if row["coalfields_matches"] or row["away_region"] in {"SE", "SW"} or row["home_region"] in {"SE", "SW"}
-        ][:18]
-
-        return {
-            "status": "ok",
-            "through": scores_payload.get("through"),
-            "updated_at": scores_payload.get("updatedAt"),
-            "checked": scores_payload.get("checked"),
-            "note": scores_payload.get("note"),
-            "scores_found": len(score_rows),
-            "score_rows": score_rows[:24],
-            "spotlight_rows": spotlight_rows,
-            "manual_checks": list(SCORE_CHECKS),
-        }
-    except Exception as exc:
-        return {
-            "status": "error",
-            "error": str(exc),
-            "scores_found": 0,
-            "score_rows": [],
-            "spotlight_rows": [],
-            "manual_checks": list(SCORE_CHECKS),
-        }
-
-
-def _basketball_game_row(game: dict[str, Any], score_map: dict[str, Any]) -> dict[str, Any]:
-    key = f"{game.get('d')}|{game.get('t')}|{game.get('a')}|{game.get('h')}"
-    score = score_map.get(key) or {}
-    away_score = score.get("away")
-    home_score = score.get("home")
-    label = None
-    if away_score is not None or home_score is not None:
-        label = f"{away_score if away_score is not None else '-'}-{home_score if home_score is not None else '-'}"
-
-    text = f"{game.get('a', '')} {game.get('h', '')}".lower()
-    matches = sorted({term.title() for term in COALFIELDS_TERMS if re.search(rf"\b{re.escape(term.lower())}\b", text)})
-    return {
-        "date": f"2026-12-{int(game.get('d', 0) or 0):02d}",
-        "time": game.get("t"),
-        "away": game.get("a"),
-        "home": game.get("h"),
-        "away_region": game.get("ra"),
-        "home_region": game.get("rh"),
-        "score": label,
-        "box_score": score.get("boxScore"),
-        "forfeit": bool(score.get("forfeit")),
-        "coalfields_matches": matches,
     }
 
 
@@ -345,6 +335,7 @@ def _parse_feed(raw: str, source: PrepSource, cutoff: datetime) -> list[dict[str
         if not _is_prep_item(haystack, source):
             continue
         matches = sorted({term.title() for term in COALFIELDS_TERMS if re.search(rf"\b{re.escape(term.lower())}\b", haystack)})
+        region_matches = _region_matches(haystack)
         items.append(
             {
                 "title": html.unescape(title.strip()),
@@ -355,6 +346,7 @@ def _parse_feed(raw: str, source: PrepSource, cutoff: datetime) -> list[dict[str
                 "summary": summary,
                 "is_coalfields": bool(matches),
                 "coalfields_matches": matches,
+                "region_matches": region_matches,
             }
         )
     return items
@@ -367,6 +359,15 @@ def _is_prep_item(haystack: str, source: PrepSource) -> bool:
         return True
     terms = COALFIELDS_TERMS + PREP_TERMS
     return any(re.search(rf"\b{re.escape(term.lower())}\b", haystack) for term in terms)
+
+
+def _region_matches(haystack: str) -> list[str]:
+    matches = [
+        region
+        for region, terms in REGION_TERMS.items()
+        if any(re.search(rf"\b{re.escape(term.lower())}\b", haystack) for term in terms)
+    ]
+    return matches or ["Statewide"]
 
 
 def _text(entry: ET.Element, tag: str) -> str:

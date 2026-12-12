@@ -359,6 +359,33 @@
   letter-spacing: 0.02em;
 }
 
+.fnd-region-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+}
+
+.fnd-region-filter button {
+  border: 1px solid var(--wire-line);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  background: rgba(255, 248, 234, 0.65);
+  color: var(--wire-ink);
+  cursor: pointer;
+  font-family: 'Oswald', system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fnd-region-filter button:hover,
+.fnd-region-filter button.is-active {
+  border-color: #7b520d;
+  background: #2d2114;
+  color: #fff8ea;
+}
+
 .fnd-score-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

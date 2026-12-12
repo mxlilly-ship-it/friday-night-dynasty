@@ -13,6 +13,7 @@ type PrepDigestItem = {
   summary: string
   is_coalfields: boolean
   coalfields_matches: string[]
+  region_matches: string[]
 }
 
 type PrepDigestSource = {
@@ -30,29 +31,9 @@ type PrepDigestPayload = {
   cache: { status: string; seconds: number }
   sources: PrepDigestSource[]
   coalfields_terms: string[]
+  regions: string[]
   items: PrepDigestItem[]
-  basketball?: {
-    status: string
-    through?: string
-    note?: string
-    scores_found: number
-    score_rows: PrepBasketballGame[]
-    spotlight_rows: PrepBasketballGame[]
-    manual_checks: { name: string; url: string }[]
-  }
   manual_checks: { name: string; url: string }[]
-}
-
-type PrepBasketballGame = {
-  date: string
-  time: string
-  away: string
-  home: string
-  away_region: string
-  home_region: string
-  score?: string | null
-  box_score?: string | null
-  coalfields_matches: string[]
 }
 
 const PUBLIC_API_BASE = import.meta.env.DEV ? '/api' : ''
@@ -219,6 +200,7 @@ function DigestArticle() {
   const [digest, setDigest] = useState<PrepDigestPayload | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [selectedRegion, setSelectedRegion] = useState('All')
 
   useEffect(() => {
     let cancelled = false
@@ -245,11 +227,13 @@ function DigestArticle() {
     }
   }, [])
 
-  const coalfieldsItems = digest?.items.filter((item) => item.is_coalfields) ?? []
-  const otherItems = digest?.items.filter((item) => !item.is_coalfields) ?? []
-  const basketballRows = digest?.basketball?.score_rows?.length
-    ? digest.basketball.score_rows
-    : digest?.basketball?.spotlight_rows ?? []
+  const regionOptions = ['All', ...(digest?.regions ?? [])]
+  const visibleItems =
+    digest?.items.filter((item) => {
+      if (selectedRegion === 'All') return true
+      if (selectedRegion === 'Coalfields') return item.is_coalfields
+      return item.region_matches.includes(selectedRegion)
+    }) ?? []
 
   return (
     <article className="fnd-digest">
@@ -269,58 +253,36 @@ function DigestArticle() {
         </p>
         {digest ? (
           <p className="fnd-digest-meta">
-            Updated {formatDigestDate(digest.generated_at)} / {digest.items.length} stories /{' '}
-            {digest.basketball?.scores_found ?? 0} scores / cache {digest.cache.status}
+            Updated {formatDigestDate(digest.generated_at)} / {digest.items.length} stories / cache{' '}
+            {digest.cache.status}
           </p>
         ) : null}
       </section>
 
       <section className="fnd-wire-section">
         <div className="fnd-wire-section-head">
-          <h2>Basketball board</h2>
-          {digest?.basketball?.through ? <span>Finals through {digest.basketball.through}</span> : null}
+          <h2>Hits by region</h2>
+          <span>{visibleItems.length} showing</span>
         </div>
-        {digest?.basketball?.note ? <p className="fnd-wire-note">{digest.basketball.note}</p> : null}
-        <div className="fnd-score-grid">
-          {basketballRows.map((game) => (
-            <BasketballRow key={`${game.date}-${game.time}-${game.away}-${game.home}`} game={game} />
+        <div className="fnd-region-filter" aria-label="Filter digest by region">
+          {regionOptions.map((region) => (
+            <button
+              type="button"
+              key={region}
+              className={region === selectedRegion ? 'is-active' : undefined}
+              onClick={() => setSelectedRegion(region)}
+            >
+              {region}
+            </button>
           ))}
-        </div>
-        <ul className="fnd-digest-list fnd-digest-link-list fnd-wire-manual">
-          {(digest?.basketball?.manual_checks ?? []).map((page) => (
-            <li key={page.url}>
-              <a href={page.url} target={page.url.startsWith('/') ? undefined : '_blank'} rel="noopener noreferrer">
-                {page.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="fnd-wire-section">
-        <div className="fnd-wire-section-head">
-          <h2>Coalfields hits</h2>
-          <span>{coalfieldsItems.length} marked</span>
         </div>
         {loading ? <DigestState copy="Pulling the board now." /> : null}
         {error ? <DigestState copy={error} tone="error" /> : null}
-        {!loading && !error && coalfieldsItems.length === 0 ? (
-          <DigestState copy="No coalfields matches in the current 12-day pull. That is a note, not a failure." />
+        {!loading && !error && visibleItems.length === 0 ? (
+          <DigestState copy="No matches in this region for the current 12-day pull." />
         ) : null}
         <div className="fnd-digest-feed">
-          {coalfieldsItems.map((item) => (
-            <DigestStory key={item.url} item={item} />
-          ))}
-        </div>
-      </section>
-
-      <section className="fnd-wire-section">
-        <div className="fnd-wire-section-head">
-          <h2>Statewide prep pull</h2>
-          <span>{otherItems.length} more</span>
-        </div>
-        <div className="fnd-digest-feed">
-          {otherItems.map((item) => (
+          {visibleItems.map((item) => (
             <DigestStory key={item.url} item={item} />
           ))}
         </div>
@@ -360,35 +322,6 @@ function DigestArticle() {
   )
 }
 
-function BasketballRow({ game }: { game: PrepBasketballGame }) {
-  const score = game.score ?? 'check'
-  return (
-    <article className={game.score ? 'fnd-score-row fnd-score-row--final' : 'fnd-score-row'}>
-      <div>
-        <p>
-          {formatDigestDateOnly(game.date)} / {game.time}
-        </p>
-        <h3>
-          {game.away} <span>at</span> {game.home}
-        </h3>
-      </div>
-      <strong>{score}</strong>
-      {game.coalfields_matches.length ? (
-        <div className="fnd-digest-tags">
-          {game.coalfields_matches.map((match) => (
-            <span key={match}>{match}</span>
-          ))}
-        </div>
-      ) : null}
-      {game.box_score ? (
-        <a href={game.box_score} target="_blank" rel="noopener noreferrer">
-          Box
-        </a>
-      ) : null}
-    </article>
-  )
-}
-
 function DigestStory({ item }: { item: PrepDigestItem }) {
   return (
     <article className={item.is_coalfields ? 'fnd-digest-card fnd-digest-card--hit' : 'fnd-digest-card'}>
@@ -401,9 +334,9 @@ function DigestStory({ item }: { item: PrepDigestItem }) {
         </a>
       </h3>
       {item.summary ? <span>{item.summary}</span> : null}
-      {item.coalfields_matches.length ? (
+      {item.region_matches.length ? (
         <div className="fnd-digest-tags">
-          {item.coalfields_matches.map((match) => (
+          {item.region_matches.map((match) => (
             <span key={match}>{match}</span>
           ))}
         </div>
@@ -424,15 +357,6 @@ function formatDigestDate(value: string): string {
     day: 'numeric',
     hour: 'numeric',
     minute: '2-digit',
-  }).format(date)
-}
-
-function formatDigestDateOnly(value: string): string {
-  const date = new Date(`${value}T12:00:00-05:00`)
-  if (Number.isNaN(date.getTime())) return value
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
   }).format(date)
 }
 
