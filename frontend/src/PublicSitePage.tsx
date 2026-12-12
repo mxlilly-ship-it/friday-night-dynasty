@@ -31,7 +31,28 @@ type PrepDigestPayload = {
   sources: PrepDigestSource[]
   coalfields_terms: string[]
   items: PrepDigestItem[]
+  basketball?: {
+    status: string
+    through?: string
+    note?: string
+    scores_found: number
+    score_rows: PrepBasketballGame[]
+    spotlight_rows: PrepBasketballGame[]
+    manual_checks: { name: string; url: string }[]
+  }
   manual_checks: { name: string; url: string }[]
+}
+
+type PrepBasketballGame = {
+  date: string
+  time: string
+  away: string
+  home: string
+  away_region: string
+  home_region: string
+  score?: string | null
+  box_score?: string | null
+  coalfields_matches: string[]
 }
 
 const PUBLIC_API_BASE = import.meta.env.DEV ? '/api' : ''
@@ -48,7 +69,7 @@ const COPY = {
       'How Friday Night Dynasty collects information, uses cookies, and works with Google AdSense.',
   },
   digest: {
-    title: 'Coalfields Wire Daily Prep Digest — Friday Night Dynasty',
+    title: 'Coalfields Wire Daily Prep Digest',
     description:
       'West Virginia prep news from the last 12 days, coalfields markers, and manual Facebook checks.',
   },
@@ -72,10 +93,18 @@ export default function PublicSitePage({ page }: { page: Page }) {
   }, [page])
 
   return (
-    <div className="fnd-public">
+    <div className={page === 'digest' ? 'fnd-public fnd-public--wire' : 'fnd-public'}>
       <header className="fnd-public-header">
         <a className="fnd-public-mark" href="/">
-          Friday Night <span>Dynasty</span>
+          {page === 'digest' ? (
+            <>
+              Coalfields <span>Wire</span>
+            </>
+          ) : (
+            <>
+              Friday Night <span>Dynasty</span>
+            </>
+          )}
         </a>
         <nav className="fnd-public-nav" aria-label="Site">
           <a href="/" aria-current={undefined}>
@@ -98,10 +127,13 @@ export default function PublicSitePage({ page }: { page: Page }) {
       </main>
 
       <footer className="fnd-public-footer">
-        <p>
-          Questions:{' '}
-          <a href={`mailto:${SUPPORT_CONTACT_EMAIL}`}>{SUPPORT_CONTACT_EMAIL}</a>
-        </p>
+        {page === 'digest' ? (
+          <p>Coalfields Wire / Daily prep</p>
+        ) : (
+          <p>
+            Questions: <a href={`mailto:${SUPPORT_CONTACT_EMAIL}`}>{SUPPORT_CONTACT_EMAIL}</a>
+          </p>
+        )}
         <nav aria-label="Site">
           <a href="/">Home</a>
           <a href="/about">About</a>
@@ -215,6 +247,9 @@ function DigestArticle() {
 
   const coalfieldsItems = digest?.items.filter((item) => item.is_coalfields) ?? []
   const otherItems = digest?.items.filter((item) => !item.is_coalfields) ?? []
+  const basketballRows = digest?.basketball?.score_rows?.length
+    ? digest.basketball.score_rows
+    : digest?.basketball?.spotlight_rows ?? []
 
   return (
     <article className="fnd-digest">
@@ -234,14 +269,39 @@ function DigestArticle() {
         </p>
         {digest ? (
           <p className="fnd-digest-meta">
-            Updated {formatDigestDate(digest.generated_at)} / {digest.items.length} stories / cache{' '}
-            {digest.cache.status}
+            Updated {formatDigestDate(digest.generated_at)} / {digest.items.length} stories /{' '}
+            {digest.basketball?.scores_found ?? 0} scores / cache {digest.cache.status}
           </p>
         ) : null}
       </section>
 
-      <section>
-        <h2>Coalfields hits</h2>
+      <section className="fnd-wire-section">
+        <div className="fnd-wire-section-head">
+          <h2>Basketball board</h2>
+          {digest?.basketball?.through ? <span>Finals through {digest.basketball.through}</span> : null}
+        </div>
+        {digest?.basketball?.note ? <p className="fnd-wire-note">{digest.basketball.note}</p> : null}
+        <div className="fnd-score-grid">
+          {basketballRows.map((game) => (
+            <BasketballRow key={`${game.date}-${game.time}-${game.away}-${game.home}`} game={game} />
+          ))}
+        </div>
+        <ul className="fnd-digest-list fnd-digest-link-list fnd-wire-manual">
+          {(digest?.basketball?.manual_checks ?? []).map((page) => (
+            <li key={page.url}>
+              <a href={page.url} target={page.url.startsWith('/') ? undefined : '_blank'} rel="noopener noreferrer">
+                {page.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="fnd-wire-section">
+        <div className="fnd-wire-section-head">
+          <h2>Coalfields hits</h2>
+          <span>{coalfieldsItems.length} marked</span>
+        </div>
         {loading ? <DigestState copy="Pulling the board now." /> : null}
         {error ? <DigestState copy={error} tone="error" /> : null}
         {!loading && !error && coalfieldsItems.length === 0 ? (
@@ -254,8 +314,11 @@ function DigestArticle() {
         </div>
       </section>
 
-      <section>
-        <h2>Statewide prep pull</h2>
+      <section className="fnd-wire-section">
+        <div className="fnd-wire-section-head">
+          <h2>Statewide prep pull</h2>
+          <span>{otherItems.length} more</span>
+        </div>
         <div className="fnd-digest-feed">
           {otherItems.map((item) => (
             <DigestStory key={item.url} item={item} />
@@ -263,7 +326,7 @@ function DigestArticle() {
         </div>
       </section>
 
-      <section>
+      <section className="fnd-wire-section">
         <h2>Manual Facebook check</h2>
         <ul className="fnd-digest-list fnd-digest-link-list">
           {(digest?.manual_checks ?? []).map((page) => (
@@ -276,7 +339,7 @@ function DigestArticle() {
         </ul>
       </section>
 
-      <section>
+      <section className="fnd-wire-section">
         <h2>Sources</h2>
         <ul className="fnd-digest-list fnd-digest-link-list">
           {(digest?.sources ?? []).map((source) => (
@@ -293,6 +356,35 @@ function DigestArticle() {
           ))}
         </ul>
       </section>
+    </article>
+  )
+}
+
+function BasketballRow({ game }: { game: PrepBasketballGame }) {
+  const score = game.score ?? 'check'
+  return (
+    <article className={game.score ? 'fnd-score-row fnd-score-row--final' : 'fnd-score-row'}>
+      <div>
+        <p>
+          {formatDigestDateOnly(game.date)} / {game.time}
+        </p>
+        <h3>
+          {game.away} <span>at</span> {game.home}
+        </h3>
+      </div>
+      <strong>{score}</strong>
+      {game.coalfields_matches.length ? (
+        <div className="fnd-digest-tags">
+          {game.coalfields_matches.map((match) => (
+            <span key={match}>{match}</span>
+          ))}
+        </div>
+      ) : null}
+      {game.box_score ? (
+        <a href={game.box_score} target="_blank" rel="noopener noreferrer">
+          Box
+        </a>
+      ) : null}
     </article>
   )
 }
@@ -332,6 +424,15 @@ function formatDigestDate(value: string): string {
     day: 'numeric',
     hour: 'numeric',
     minute: '2-digit',
+  }).format(date)
+}
+
+function formatDigestDateOnly(value: string): string {
+  const date = new Date(`${value}T12:00:00-05:00`)
+  if (Number.isNaN(date.getTime())) return value
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
   }).format(date)
 }
 

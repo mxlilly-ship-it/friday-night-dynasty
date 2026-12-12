@@ -554,8 +554,8 @@ def _compute_scores(through: str) -> dict:
         for team in chosen.values():
             try:
                 loaded.append((team, _load_schedule(client, team, through)))
-            except Exception:
-                logging.exception("December schedule failed for %s", team["slug"])
+            except Exception as exc:
+                logging.debug("December schedule failed for %s: %s", team["slug"], exc)
                 failed += 1
     scores: dict[str, dict] = {}
     for team, schedule in loaded:
