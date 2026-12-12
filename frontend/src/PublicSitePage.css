@@ -91,6 +91,7 @@
   font-size: clamp(2.1rem, 5vw, 3.4rem);
   line-height: 1.05;
   letter-spacing: 0.02em;
+  color: var(--cream);
 }
 
 .fnd-public-lead,
