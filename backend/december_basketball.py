@@ -188,6 +188,8 @@ def _load_teams() -> list[dict]:
                 "city": team.get("city"),
                 "state": team.get("state"),
                 "schoolUrl": url,
+                "teamId": team.get("teamId") if _uuid(team.get("teamId")) else None,
+                "sportSeasonId": team.get("sportSeasonId") if _uuid(team.get("sportSeasonId")) else None,
             }
         )
     _teams = kept
@@ -210,6 +212,16 @@ def list_teams() -> list[dict]:
         }
         for team in _load_teams()
     ]
+
+
+_UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+SCHEDULE_API = "https://production.api.maxpreps.com/gatewayweb/react/schedule-calculated/v1"
+
+
+def _uuid(value: object) -> str | None:
+    if isinstance(value, str) and _UUID.fullmatch(value):
+        return value
+    return None
 
 
 def _maxpreps_url(value: str) -> str | None:
@@ -396,6 +408,108 @@ def _record(games: list[dict]) -> str:
     return f"{wins}-{losses}"
 
 
+def _ids_from_schedule_html(html: str, school_url: str) -> tuple[str, str] | None:
+    path = httpx.URL(school_url).path.strip("/")
+    if not path or ".." in path:
+        return None
+    needle = f"https://www.maxpreps.com/{path}/basketball/"
+    marker = '\\"canonicalUrl\\":\\"' + needle + '\\",\\"teamId\\":\\"'
+    idx = html.find(marker)
+    if idx < 0:
+        return None
+    rest = html[idx + len(marker) : idx + len(marker) + 160]
+    match = re.match(
+        r"(" + _UUID.pattern[1:-1] + r")\\\",\\\"sportSeasonId\\\":\\\"(" + _UUID.pattern[1:-1] + r")",
+        rest,
+    )
+    if not match:
+        return None
+    return match.group(1), match.group(2)
+
+
+def _team_ids(client: httpx.Client, team: dict) -> tuple[str, str]:
+    team_id = _uuid(team.get("teamId"))
+    season_id = _uuid(team.get("sportSeasonId"))
+    if team_id and season_id:
+        return team_id, season_id
+    _pace()
+    response = client.get(
+        team["schoolUrl"].rstrip("/") + "/basketball/schedule/",
+        headers={"Accept": "text/html"},
+        follow_redirects=True,
+    )
+    if response.status_code == 404:
+        raise MissingSchedule()
+    if response.status_code >= 400:
+        raise RuntimeError("MaxPreps did not answer.")
+    found = _ids_from_schedule_html(response.text, team["schoolUrl"])
+    if not found:
+        raise MissingSchedule()
+    return found
+
+
+def _decode_api(payload: dict, team_id: str) -> list[dict]:
+    rows = payload.get("data")
+    if not isinstance(rows, list):
+        raise RuntimeError("MaxPreps did not return a schedule.")
+    games = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        contest = row.get("contest")
+        if not isinstance(contest, dict) or contest.get("isDeleted") is True:
+            continue
+        sides = contest.get("teams")
+        if not isinstance(sides, list):
+            continue
+        mine = next((side for side in sides if isinstance(side, dict) and side.get("teamId") == team_id), None)
+        theirs = next((side for side in sides if isinstance(side, dict) and side.get("teamId") != team_id), None)
+        if not mine or not theirs:
+            continue
+        calculated = row.get("calculatedFields")
+        if not isinstance(calculated, dict):
+            calculated = {}
+        opponent, place = _split_opponent(_text(theirs.get("formattedName")) or _text(theirs.get("name")))
+        has_result = contest.get("hasResult") is True
+        tournament_id = _text(contest.get("tournamentId"))
+        games.append(
+            {
+                "date": (_text(contest.get("date")) or "")[:10] or None,
+                "time": _clock(_text(contest.get("date")), calculated.get("isTimeTba") is True),
+                "opponent": opponent,
+                "place": place,
+                "side": _side(mine.get("homeAwayType")),
+                "league": mine.get("contestType") == 0,
+                "tournament": bool(tournament_id and tournament_id != EMPTY_TOURNAMENT),
+                "teamScore": _number(mine.get("score")),
+                "opponentScore": _number(theirs.get("score")),
+                "result": _text(mine.get("result")),
+                "forfeit": mine.get("isForfeit") is True or theirs.get("isForfeit") is True,
+                "boxScore": _box_score(calculated.get("canonicalUrl"), has_result),
+            }
+        )
+    return games
+
+
+def _fetch_schedule(client: httpx.Client, team: dict) -> list[dict]:
+    team_id, season_id = _team_ids(client, team)
+    _pace()
+    response = client.get(
+        SCHEDULE_API,
+        params={"teamId": team_id, "sportSeasonId": season_id},
+        headers={"Accept": "application/json"},
+    )
+    if response.status_code >= 300:
+        raise RuntimeError("MaxPreps did not answer.")
+    try:
+        payload = response.json()
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("MaxPreps did not return a schedule.") from exc
+    if not isinstance(payload, dict):
+        raise RuntimeError("MaxPreps did not return a schedule.")
+    return _decode_api(payload, team_id)
+
+
 def _load_schedule(client: httpx.Client, team: dict, through: str) -> dict:
     slug = team["slug"]
     with _lock:
@@ -427,11 +541,10 @@ def _load_schedule(client: httpx.Client, team: dict, through: str) -> dict:
             }
         else:
             try:
-                props = _page(client, _schedule_path(team["schoolUrl"]))
                 stored = {
                     "through": through,
                     "updatedAt": datetime.now(timezone.utc).isoformat(),
-                    "games": _decode(props),
+                    "games": _fetch_schedule(client, team),
                     "note": None,
                 }
             except MissingSchedule:
@@ -555,8 +668,9 @@ def _compute_scores(through: str) -> dict:
             try:
                 loaded.append((team, _load_schedule(client, team, through)))
             except Exception as exc:
-                logging.debug("December schedule failed for %s: %s", team["slug"], exc)
                 failed += 1
+                if failed == 1:
+                    logging.warning("December schedule failed for %s: %s", team["slug"], exc)
     scores: dict[str, dict] = {}
     for team, schedule in loaded:
         for contest in schedule["games"]:
@@ -600,6 +714,7 @@ def _compute_scores(through: str) -> dict:
         "through": through,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "checked": len(chosen),
+        "failed": failed,
         "scores": scores,
         "note": note,
     }
@@ -628,8 +743,11 @@ def december_scores() -> dict:
     try:
         value = _compute_scores(through)
         box["value"] = value
-        with _lock:
-            _scores_cache = (through, value)
+        # A total miss is usually MaxPreps changing shape. Don't pin that empty
+        # board until the next night, or the slate stays blank all day.
+        if not (value.get("failed") and not value["scores"]):
+            with _lock:
+                _scores_cache = (through, value)
         return value
     except Exception as exc:
         box["error"] = exc

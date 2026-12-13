@@ -13,7 +13,9 @@
     "wv": false,
     "city": "Cumberland",
     "state": "MD",
-    "schoolUrl": "https://www.maxpreps.com/md/cumberland/allegany-campers/"
+    "schoolUrl": "https://www.maxpreps.com/md/cumberland/allegany-campers/",
+    "teamId": "f10ea732-1b35-4f06-9bd8-d14e489903db",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Bath County",
@@ -21,7 +23,9 @@
     "wv": false,
     "city": "Hot Springs",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/hot-springs/bath-county-chargers/"
+    "schoolUrl": "https://www.maxpreps.com/va/hot-springs/bath-county-chargers/",
+    "teamId": "e3432dca-9de2-4314-98ea-d8750cbe65eb",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Beaver Local",
@@ -29,7 +33,9 @@
     "wv": false,
     "city": "Lisbon",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/lisbon/beaver-local-beavers/"
+    "schoolUrl": "https://www.maxpreps.com/oh/lisbon/beaver-local-beavers/",
+    "teamId": "1d27f7b5-2420-4b6c-a519-944352e1cf04",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Berkeley Springs",
@@ -37,7 +43,9 @@
     "wv": true,
     "city": "Berkeley Springs",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/berkeley-springs/berkeley-springs-indians/"
+    "schoolUrl": "https://www.maxpreps.com/wv/berkeley-springs/berkeley-springs-indians/",
+    "teamId": "7beb2f42-2473-4931-b24a-14fa56b34421",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Beth Haven Christian",
@@ -45,7 +53,9 @@
     "wv": true,
     "city": "Omar",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/omar/beth-haven-christian-hornets/"
+    "schoolUrl": "https://www.maxpreps.com/wv/omar/beth-haven-christian-hornets/",
+    "teamId": "a0c30394-29ef-4edc-8435-c9cbf7c81a27",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Bible Center School",
@@ -53,7 +63,9 @@
     "wv": true,
     "city": "Charleston",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/charleston/bible-center-school-rams/"
+    "schoolUrl": "https://www.maxpreps.com/wv/charleston/bible-center-school-rams/",
+    "teamId": "1c29a0dd-e8d1-4a34-8dee-d97cb43a67c8",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Bloomingdale",
@@ -61,7 +73,9 @@
     "wv": true,
     "city": "Barboursville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/barboursville/bloomingdale-blazers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/barboursville/bloomingdale-blazers/",
+    "teamId": "056110a0-a70b-456b-b45a-bc2cf60df6e3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Bluefield",
@@ -69,7 +83,9 @@
     "wv": true,
     "city": "Bluefield",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/bluefield/bluefield-beavers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/bluefield/bluefield-beavers/",
+    "teamId": "2cbc6592-af4d-47c3-8f12-cfdd3ef60e95",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Boyd County",
@@ -77,7 +93,9 @@
     "wv": false,
     "city": "Ashland",
     "state": "KY",
-    "schoolUrl": "https://www.maxpreps.com/ky/ashland/boyd-county-lions/"
+    "schoolUrl": "https://www.maxpreps.com/ky/ashland/boyd-county-lions/",
+    "teamId": "5d53a221-f6d6-4eca-af73-c160ec5d0ecf",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Braxton County",
@@ -85,7 +103,9 @@
     "wv": true,
     "city": "Sutton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/sutton/braxton-county-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/wv/sutton/braxton-county-eagles/",
+    "teamId": "2dddfc4a-ddf0-40fb-89a7-0bb32a0fb594",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Bridgeport",
@@ -93,7 +113,9 @@
     "wv": true,
     "city": "Bridgeport",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/bridgeport/bridgeport-indians/"
+    "schoolUrl": "https://www.maxpreps.com/wv/bridgeport/bridgeport-indians/",
+    "teamId": "55783c2c-8121-49b8-9393-32dc4e150586",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Brooke",
@@ -101,7 +123,9 @@
     "wv": true,
     "city": "Wellsburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/wellsburg/brooke-bruins/"
+    "schoolUrl": "https://www.maxpreps.com/wv/wellsburg/brooke-bruins/",
+    "teamId": "4629fb99-aeea-429e-b72b-704c668ffcc3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Brownsville",
@@ -109,7 +133,9 @@
     "wv": false,
     "city": "Brownsville",
     "state": "PA",
-    "schoolUrl": "https://www.maxpreps.com/pa/brownsville/brownsville-falcons/"
+    "schoolUrl": "https://www.maxpreps.com/pa/brownsville/brownsville-falcons/",
+    "teamId": "7b7ab7b1-f1fa-4aae-9f57-fb262b4f73dd",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Buckeye Local",
@@ -117,7 +143,9 @@
     "wv": false,
     "city": "Rayland",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/rayland/buckeye-local-panthers/"
+    "schoolUrl": "https://www.maxpreps.com/oh/rayland/buckeye-local-panthers/",
+    "teamId": "dbb1b9d0-8096-471c-8a34-52801797a2f9",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Buckhannon-Upshur",
@@ -125,7 +153,9 @@
     "wv": true,
     "city": "Buckhannon",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/buckhannon/buckhannon-upshur-bucaneers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/buckhannon/buckhannon-upshur-bucaneers/",
+    "teamId": "a52b9c05-723f-4063-9dae-d2873286c960",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Buffalo",
@@ -133,7 +163,9 @@
     "wv": true,
     "city": "Buffalo",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/buffalo/buffalo-bison/"
+    "schoolUrl": "https://www.maxpreps.com/wv/buffalo/buffalo-bison/",
+    "teamId": "7ae81cf7-6cdf-4318-bde0-e44669e56a20",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Cabell Midland",
@@ -141,7 +173,9 @@
     "wv": true,
     "city": "Ona",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/ona/cabell-midland-knights/"
+    "schoolUrl": "https://www.maxpreps.com/wv/ona/cabell-midland-knights/",
+    "teamId": "b55ac616-005d-4993-a63d-f0424ecbbc50",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Calhoun",
@@ -149,7 +183,9 @@
     "wv": true,
     "city": "Mt. Zion",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/mt-zion/calhoun-red-devils/"
+    "schoolUrl": "https://www.maxpreps.com/wv/mt-zion/calhoun-red-devils/",
+    "teamId": "decbebb4-9bc3-4816-b7b8-57deca0b5eab",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Calvary Baptist Academy",
@@ -157,7 +193,9 @@
     "wv": true,
     "city": "Hurricane",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/hurricane/calvary-baptist-academy-patriots/"
+    "schoolUrl": "https://www.maxpreps.com/wv/hurricane/calvary-baptist-academy-patriots/",
+    "teamId": "8b66fbec-541d-4716-9135-73003645897b",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Cameron",
@@ -165,7 +203,9 @@
     "wv": true,
     "city": "Cameron",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/cameron/cameron-dragons/"
+    "schoolUrl": "https://www.maxpreps.com/wv/cameron/cameron-dragons/",
+    "teamId": "f98e8afb-a438-4330-ac51-113bf6245cb9",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Capital",
@@ -173,7 +213,9 @@
     "wv": true,
     "city": "Charleston",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/charleston/capital-cougars/"
+    "schoolUrl": "https://www.maxpreps.com/wv/charleston/capital-cougars/",
+    "teamId": "3a9cffcf-68ad-41ed-8b6f-b48a8abf3db4",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Carrollton",
@@ -181,7 +223,9 @@
     "wv": false,
     "city": "Carrollton",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/carrollton/carrollton-warriors/"
+    "schoolUrl": "https://www.maxpreps.com/oh/carrollton/carrollton-warriors/",
+    "teamId": "be491b38-956f-4b89-817e-4ad9bfb01e5a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Carter Christian Academy",
@@ -189,7 +233,9 @@
     "wv": false,
     "city": "Hitchins",
     "state": "KY",
-    "schoolUrl": "https://www.maxpreps.com/ky/hitchins/carter-christian-academy/"
+    "schoolUrl": "https://www.maxpreps.com/ky/hitchins/carter-christian-academy/",
+    "teamId": "5581d6af-a2f5-4b2e-93a1-601c97310976",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Chapmanville Regional",
@@ -197,7 +243,9 @@
     "wv": true,
     "city": "Chapmanville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/chapmanville/chapmanville-regional-tigers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/chapmanville/chapmanville-regional-tigers/",
+    "teamId": "8a3992bb-3021-4da9-890d-63e766eb9bec",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Charleston Catholic",
@@ -205,7 +253,9 @@
     "wv": true,
     "city": "Charleston",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/charleston/charleston-catholic-irish/"
+    "schoolUrl": "https://www.maxpreps.com/wv/charleston/charleston-catholic-irish/",
+    "teamId": "25b7f4b2-c040-4ead-9e16-ecf12c9276c3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Christ School",
@@ -213,7 +263,9 @@
     "wv": false,
     "city": "Arden",
     "state": "NC",
-    "schoolUrl": "https://www.maxpreps.com/nc/arden/christ-school-greenies/"
+    "schoolUrl": "https://www.maxpreps.com/nc/arden/christ-school-greenies/",
+    "teamId": "5939a639-4c82-4abb-800d-10db38f313d0",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Clarke County",
@@ -221,7 +273,9 @@
     "wv": false,
     "city": "Berryville",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/berryville/clarke-county-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/va/berryville/clarke-county-eagles/",
+    "teamId": "32e10d74-589a-4c7e-b6cc-11d95e3a6853",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Clay County",
@@ -229,7 +283,9 @@
     "wv": true,
     "city": "Clay",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/clay/clay-county-panthers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/clay/clay-county-panthers/",
+    "teamId": "b94ff94c-510a-4c97-b575-8b5fee9712d3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Clay-Battelle",
@@ -237,7 +293,9 @@
     "wv": true,
     "city": "Blacksville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/blacksville/clay-battelle-cee-bees/"
+    "schoolUrl": "https://www.maxpreps.com/wv/blacksville/clay-battelle-cee-bees/",
+    "teamId": "e7755027-05b8-4eeb-9895-90fd51ff7205",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Cornerstone Christian",
@@ -253,7 +311,9 @@
     "wv": true,
     "city": "Barboursville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/barboursville/covenant-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/wv/barboursville/covenant-eagles/",
+    "teamId": "50100128-8ebf-4ea7-9bb1-bbf17a935e55",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Cross Lanes Christian",
@@ -261,7 +321,9 @@
     "wv": true,
     "city": "Charleston",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/charleston/cross-lanes-christian-warriors/"
+    "schoolUrl": "https://www.maxpreps.com/wv/charleston/cross-lanes-christian-warriors/",
+    "teamId": "cb243b84-4c92-4432-9242-b1cacc01d602",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Doddridge County",
@@ -269,7 +331,9 @@
     "wv": true,
     "city": "West Union",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/west-union/doddridge-county-bulldogs/"
+    "schoolUrl": "https://www.maxpreps.com/wv/west-union/doddridge-county-bulldogs/",
+    "teamId": "0eab1f68-407a-4d93-90f1-082de0c55dba",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "East Carter",
@@ -285,7 +349,9 @@
     "wv": true,
     "city": "Fairmont",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/fairmont/east-fairmont-bees/"
+    "schoolUrl": "https://www.maxpreps.com/wv/fairmont/east-fairmont-bees/",
+    "teamId": "109f6ec4-f956-4f81-b4f3-ac23ba10ba80",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "East Hardy",
@@ -293,7 +359,9 @@
     "wv": true,
     "city": "Baker",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/baker/east-hardy-cougars/"
+    "schoolUrl": "https://www.maxpreps.com/wv/baker/east-hardy-cougars/",
+    "teamId": "afef655b-dcaa-4a51-9ac8-35965d30c279",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "East Richland Christian",
@@ -301,7 +369,9 @@
     "wv": false,
     "city": "St. Clairsville",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/st-clairsville/east-richland-christian-lions/"
+    "schoolUrl": "https://www.maxpreps.com/oh/st-clairsville/east-richland-christian-lions/",
+    "teamId": "d8faa494-2262-4d9f-b7d1-f095dab65af0",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Eastern",
@@ -317,7 +387,9 @@
     "wv": false,
     "city": "Richmond",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/richmond/edison-wildcats/"
+    "schoolUrl": "https://www.maxpreps.com/oh/richmond/edison-wildcats/",
+    "teamId": "77a32539-d7e8-4a04-9af6-011ae3f7b6e1",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Elk Valley Christian",
@@ -325,7 +397,9 @@
     "wv": true,
     "city": "Elkview",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/elkview/elk-valley-christian-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/wv/elkview/elk-valley-christian-eagles/",
+    "teamId": "83a0ce32-bca9-427a-b1f6-977e1c78267c",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Elkins",
@@ -333,7 +407,9 @@
     "wv": true,
     "city": "Elkins",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/elkins/elkins-tigers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/elkins/elkins-tigers/",
+    "teamId": "4f49f09e-5320-4aa6-a145-e38eb5d91ee8",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Emmanuel Christian",
@@ -341,7 +417,9 @@
     "wv": true,
     "city": "Clarksburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/clarksburg/emmanuel-christian-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/wv/clarksburg/emmanuel-christian-eagles/",
+    "teamId": "4c291768-cb0a-421f-8f04-d4513a2efded",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Expression Prep Academy",
@@ -349,7 +427,9 @@
     "wv": true,
     "city": "Huntington",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/huntington/expression-prep-academy-lions/"
+    "schoolUrl": "https://www.maxpreps.com/wv/huntington/expression-prep-academy-lions/",
+    "teamId": "85aa10da-c08e-4a0d-b95f-cc3a5212c2be",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Fairfield",
@@ -365,7 +445,9 @@
     "wv": true,
     "city": "Fairmont",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/fairmont/fairmont-senior-polar-bears/"
+    "schoolUrl": "https://www.maxpreps.com/wv/fairmont/fairmont-senior-polar-bears/",
+    "teamId": "a63580bb-f53d-47b6-88a6-412a99ad5304",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Fairview",
@@ -381,7 +463,9 @@
     "wv": true,
     "city": "Martinsburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/martinsburg/faith-christian-academy-falcons/"
+    "schoolUrl": "https://www.maxpreps.com/wv/martinsburg/faith-christian-academy-falcons/",
+    "teamId": "f3e70f01-1ee0-41e9-accf-2ec74a7e3bcb",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Fleming",
@@ -397,7 +481,9 @@
     "wv": false,
     "city": "Beverly",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/beverly/fort-frye-cadets/"
+    "schoolUrl": "https://www.maxpreps.com/oh/beverly/fort-frye-cadets/",
+    "teamId": "b3126ff8-3282-4a4c-a6b4-7368c8b8b44a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Fort Hill",
@@ -405,7 +491,9 @@
     "wv": false,
     "city": "Cumberland",
     "state": "MD",
-    "schoolUrl": "https://www.maxpreps.com/md/cumberland/fort-hill-sentinels/"
+    "schoolUrl": "https://www.maxpreps.com/md/cumberland/fort-hill-sentinels/",
+    "teamId": "598c3abb-a74f-4295-9c4c-45c903fb3ef9",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Frankfort",
@@ -413,7 +501,9 @@
     "wv": true,
     "city": "Ridgeley",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/ridgeley/frankfort-falcons/"
+    "schoolUrl": "https://www.maxpreps.com/wv/ridgeley/frankfort-falcons/",
+    "teamId": "d2e580e5-77c2-48d3-983b-2e73489f6b19",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Frontier",
@@ -421,7 +511,9 @@
     "wv": false,
     "city": "New Matamoras",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/new-matamoras/frontier-cougars/"
+    "schoolUrl": "https://www.maxpreps.com/oh/new-matamoras/frontier-cougars/",
+    "teamId": "7f583819-b402-4074-828b-666f59811d02",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "George Washington",
@@ -429,7 +521,9 @@
     "wv": true,
     "city": "Charleston",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/charleston/george-washington-patriots/"
+    "schoolUrl": "https://www.maxpreps.com/wv/charleston/george-washington-patriots/",
+    "teamId": "2629cc3a-c3f3-4238-8d59-b43955446994",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Giles",
@@ -437,7 +531,9 @@
     "wv": false,
     "city": "Pearisburg",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/pearisburg/giles-spartans/"
+    "schoolUrl": "https://www.maxpreps.com/va/pearisburg/giles-spartans/",
+    "teamId": "d0c4e392-fb7e-4c77-9983-7038fe2ccb98",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Gilmer County",
@@ -445,7 +541,9 @@
     "wv": true,
     "city": "Glenville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/glenville/gilmer-county-titans/"
+    "schoolUrl": "https://www.maxpreps.com/wv/glenville/gilmer-county-titans/",
+    "teamId": "688833f7-a8c0-44a0-ae62-156551ae87c3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Grace Christian Academy",
@@ -461,7 +559,9 @@
     "wv": true,
     "city": "Grafton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/grafton/grafton-bearcats/"
+    "schoolUrl": "https://www.maxpreps.com/wv/grafton/grafton-bearcats/",
+    "teamId": "982849d3-31f5-467d-b025-6149c3fba420",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Greater Beckley Christian",
@@ -469,7 +569,9 @@
     "wv": true,
     "city": "Prosperity",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/prosperity/greater-beckley-christian-crusaders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/prosperity/greater-beckley-christian-crusaders/",
+    "teamId": "f535c581-ea67-4884-b48b-ef31175a3a95",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Greenbrier East",
@@ -477,7 +579,9 @@
     "wv": true,
     "city": "Lewisburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/lewisburg/greenbrier-east-spartans/"
+    "schoolUrl": "https://www.maxpreps.com/wv/lewisburg/greenbrier-east-spartans/",
+    "teamId": "e1d252d3-c3df-4381-abc6-9c50c2d1b288",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Greenbrier West",
@@ -485,7 +589,9 @@
     "wv": true,
     "city": "Charmco",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/charmco/greenbrier-west-cavaliers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/charmco/greenbrier-west-cavaliers/",
+    "teamId": "177890a9-e67e-4719-831f-c202561360c7",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Hampshire",
@@ -493,7 +599,9 @@
     "wv": true,
     "city": "Romney",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/romney/hampshire-trojans/"
+    "schoolUrl": "https://www.maxpreps.com/wv/romney/hampshire-trojans/",
+    "teamId": "deb2688a-0d23-4f5a-818b-0a53ba65f175",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Hancock",
@@ -501,7 +609,9 @@
     "wv": false,
     "city": "Hancock",
     "state": "MD",
-    "schoolUrl": "https://www.maxpreps.com/md/hancock/hancock-panthers/"
+    "schoolUrl": "https://www.maxpreps.com/md/hancock/hancock-panthers/",
+    "teamId": "06764d1d-0a27-4631-ad76-06e0a0027434",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Hannan",
@@ -509,7 +619,9 @@
     "wv": true,
     "city": "Ashton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/ashton/hannan-wildcats/"
+    "schoolUrl": "https://www.maxpreps.com/wv/ashton/hannan-wildcats/",
+    "teamId": "80d1fab6-0391-4c5e-a61c-a6b5da8598c4",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Harrison Central",
@@ -517,7 +629,9 @@
     "wv": false,
     "city": "Cadiz",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/cadiz/harrison-central-huskies/"
+    "schoolUrl": "https://www.maxpreps.com/oh/cadiz/harrison-central-huskies/",
+    "teamId": "8795f30f-5be6-432e-bc15-edeb5cdc6587",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Heartland Christian",
@@ -533,7 +647,9 @@
     "wv": true,
     "city": "Hedgesville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/hedgesville/hedgesville-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/wv/hedgesville/hedgesville-eagles/",
+    "teamId": "2a3be74a-f34e-4a7b-9fc3-cdc79d2f3f55",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Herbert Hoover",
@@ -541,7 +657,9 @@
     "wv": true,
     "city": "Elkview",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/elkview/herbert-hoover-huskies/"
+    "schoolUrl": "https://www.maxpreps.com/wv/elkview/herbert-hoover-huskies/",
+    "teamId": "baafad65-b733-4933-a394-334ab7e21fe8",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Heritage",
@@ -557,7 +675,9 @@
     "wv": true,
     "city": "Bridgeport",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/bridgeport/heritage-christian-patriots/"
+    "schoolUrl": "https://www.maxpreps.com/wv/bridgeport/heritage-christian-patriots/",
+    "teamId": "51c6e63b-7655-4dc8-8699-0edf24862dcf",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Heritage Christian Academy",
@@ -565,7 +685,9 @@
     "wv": true,
     "city": "Ravenswood",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/ravenswood/heritage-christian-academy/"
+    "schoolUrl": "https://www.maxpreps.com/wv/ravenswood/heritage-christian-academy/",
+    "teamId": "682d572a-055a-4b98-a386-6819768f4158",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Heritage Christian Prep",
@@ -573,7 +695,9 @@
     "wv": true,
     "city": "Logan",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/logan/heritage-christian-prep-highlanders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/logan/heritage-christian-prep-highlanders/",
+    "teamId": "7891a964-133e-462c-a01d-17cd69aec3b9",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Huntington",
@@ -581,7 +705,9 @@
     "wv": true,
     "city": "Huntington",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/huntington/huntington-highlanders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/huntington/huntington-highlanders/",
+    "teamId": "e937d893-59c5-44a2-bde8-7474aee65c0a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Huntington Expression Prep",
@@ -589,7 +715,9 @@
     "wv": true,
     "city": "Huntington",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/huntington/huntington-expression-prep-kings/"
+    "schoolUrl": "https://www.maxpreps.com/wv/huntington/huntington-expression-prep-kings/",
+    "teamId": "eaea2c4a-d2b2-46ef-926e-c1ab70f11fd3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Hurricane",
@@ -597,7 +725,9 @@
     "wv": true,
     "city": "Hurricane",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/hurricane/hurricane-redskins/"
+    "schoolUrl": "https://www.maxpreps.com/wv/hurricane/hurricane-redskins/",
+    "teamId": "1bb7912b-d088-4c04-ba68-db40d047bc22",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Ignite Athletics",
@@ -605,7 +735,9 @@
     "wv": true,
     "city": "Hurricane",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/hurricane/ignite-athletics-flames/"
+    "schoolUrl": "https://www.maxpreps.com/wv/hurricane/ignite-athletics-flames/",
+    "teamId": "8c951fa3-623b-4ccb-ad34-5fb44fdb112a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Independence",
@@ -613,7 +745,9 @@
     "wv": true,
     "city": "Coal City",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/coal-city/independence-patriots/"
+    "schoolUrl": "https://www.maxpreps.com/wv/coal-city/independence-patriots/",
+    "teamId": "61d870e2-3668-406a-ae0d-3b464d093c37",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Indian Creek",
@@ -621,7 +755,9 @@
     "wv": false,
     "city": "Wintersville",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/wintersville/indian-creek-redskins/"
+    "schoolUrl": "https://www.maxpreps.com/oh/wintersville/indian-creek-redskins/",
+    "teamId": "9bae14c1-3152-4789-bd8f-1b37f0648d8b",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Indian Valley",
@@ -629,7 +765,9 @@
     "wv": false,
     "city": "Gnadenhutten",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/gnadenhutten/indian-valley-braves/"
+    "schoolUrl": "https://www.maxpreps.com/oh/gnadenhutten/indian-valley-braves/",
+    "teamId": "bdbbc357-fb26-4a95-884d-32f89094c7b2",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Ironton",
@@ -637,7 +775,9 @@
     "wv": false,
     "city": "Ironton",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/ironton/ironton-fighting-tigers/"
+    "schoolUrl": "https://www.maxpreps.com/oh/ironton/ironton-fighting-tigers/",
+    "teamId": "df782fc6-33a7-4761-aa0b-3589c9b8e9b4",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "James Monroe",
@@ -645,7 +785,9 @@
     "wv": true,
     "city": "Lindside",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/lindside/james-monroe-mavericks/"
+    "schoolUrl": "https://www.maxpreps.com/wv/lindside/james-monroe-mavericks/",
+    "teamId": "c0ae4fbe-f545-495e-a7de-b17f539153f1",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "James Wood",
@@ -653,7 +795,9 @@
     "wv": false,
     "city": "Winchester",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/winchester/james-wood-colonels/"
+    "schoolUrl": "https://www.maxpreps.com/va/winchester/james-wood-colonels/",
+    "teamId": "fcf0c136-279f-42bf-8e5e-f28ceb52b79c",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Jefferson",
@@ -661,7 +805,9 @@
     "wv": true,
     "city": "Shenandoah Junction",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/shenandoah-junction/jefferson-cougars/"
+    "schoolUrl": "https://www.maxpreps.com/wv/shenandoah-junction/jefferson-cougars/",
+    "teamId": "4eb030ee-3989-4fb4-b8eb-c1661ce8ca4e",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Jefferson-Morgan",
@@ -669,7 +815,9 @@
     "wv": false,
     "city": "Jefferson",
     "state": "PA",
-    "schoolUrl": "https://www.maxpreps.com/pa/jefferson/jefferson-morgan-rockets/"
+    "schoolUrl": "https://www.maxpreps.com/pa/jefferson/jefferson-morgan-rockets/",
+    "teamId": "4f31e13b-97d7-466e-8243-b5e6a8a24022",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "John Marshall",
@@ -677,7 +825,9 @@
     "wv": true,
     "city": "Glen Dale",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/glen-dale/john-marshall-monarchs/"
+    "schoolUrl": "https://www.maxpreps.com/wv/glen-dale/john-marshall-monarchs/",
+    "teamId": "96629195-875b-4a90-8044-634dec45281b",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Keyser",
@@ -685,7 +835,9 @@
     "wv": true,
     "city": "Keyser",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/keyser/keyser-golden-tornado/"
+    "schoolUrl": "https://www.maxpreps.com/wv/keyser/keyser-golden-tornado/",
+    "teamId": "dd3c2707-189a-4ca8-9337-856e7c15ce0a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Lanham Christian",
@@ -693,7 +845,9 @@
     "wv": false,
     "city": "Lanham",
     "state": "MD",
-    "schoolUrl": "https://www.maxpreps.com/md/lanham/lanham-christian-lions/"
+    "schoolUrl": "https://www.maxpreps.com/md/lanham/lanham-christian-lions/",
+    "teamId": "242178a9-3346-4cf5-8ae9-0d4506e64c24",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Lawrence County",
@@ -701,7 +855,9 @@
     "wv": false,
     "city": "Louisa",
     "state": "KY",
-    "schoolUrl": "https://www.maxpreps.com/ky/louisa/lawrence-county-bulldogs/"
+    "schoolUrl": "https://www.maxpreps.com/ky/louisa/lawrence-county-bulldogs/",
+    "teamId": "2e5ae62f-43a7-44a8-a8a8-a62e5af1e7ec",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Lewis County",
@@ -709,7 +865,9 @@
     "wv": true,
     "city": "Weston",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/weston/lewis-county-minutemen/"
+    "schoolUrl": "https://www.maxpreps.com/wv/weston/lewis-county-minutemen/",
+    "teamId": "b2d3e348-82ce-46e1-8dab-01abe2728937",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Liberty",
@@ -717,7 +875,9 @@
     "wv": true,
     "city": "Glen Daniel",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/glen-daniel/liberty-raiders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/glen-daniel/liberty-raiders/",
+    "teamId": "d0b54344-f416-4b73-96e6-7183ba40f2c8",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Lighthouse Christian Academy",
@@ -733,7 +893,9 @@
     "wv": true,
     "city": "Shinnston",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/shinnston/lincoln-cougars/"
+    "schoolUrl": "https://www.maxpreps.com/wv/shinnston/lincoln-cougars/",
+    "teamId": "10cde2cd-8467-4a3f-b07f-bc27ae815784",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Lincoln County",
@@ -741,7 +903,9 @@
     "wv": true,
     "city": "Hamlin",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/hamlin/lincoln-county-panthers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/hamlin/lincoln-county-panthers/",
+    "teamId": "631c1ad2-4945-4b5a-bf48-0696804817c0",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Logan",
@@ -749,7 +913,9 @@
     "wv": true,
     "city": "Logan",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/logan/logan-wildcats/"
+    "schoolUrl": "https://www.maxpreps.com/wv/logan/logan-wildcats/",
+    "teamId": "a9fbe4a3-61ca-48ac-a144-5704a375797e",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "MACHS",
@@ -765,7 +931,9 @@
     "wv": true,
     "city": "Weirton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/weirton/madonna-blue-dons/"
+    "schoolUrl": "https://www.maxpreps.com/wv/weirton/madonna-blue-dons/",
+    "teamId": "560d1984-cf9d-4932-b848-1ca9d3c56120",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Magnolia",
@@ -773,7 +941,9 @@
     "wv": true,
     "city": "New Martinsville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/new-martinsville/magnolia-blue-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/wv/new-martinsville/magnolia-blue-eagles/",
+    "teamId": "c54879c8-b195-4cab-ab65-648d1425df47",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Man",
@@ -781,7 +951,9 @@
     "wv": true,
     "city": "Man",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/man/man-hillbillies/"
+    "schoolUrl": "https://www.maxpreps.com/wv/man/man-hillbillies/",
+    "teamId": "53de0d37-a1c4-4e38-ae39-9b3191f0e0fa",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Maranatha Christian Academy",
@@ -789,7 +961,9 @@
     "wv": true,
     "city": "Princeton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/princeton/maranatha-christian-academy-knights/"
+    "schoolUrl": "https://www.maxpreps.com/wv/princeton/maranatha-christian-academy-knights/",
+    "teamId": "c366fffa-c3d8-486c-ac9c-728a6deea48a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Marietta",
@@ -797,7 +971,9 @@
     "wv": false,
     "city": "Marietta",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/marietta/marietta-tigers/"
+    "schoolUrl": "https://www.maxpreps.com/oh/marietta/marietta-tigers/",
+    "teamId": "ed2a7abb-0cc3-4882-887c-54ce1add06e3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Martinsburg",
@@ -805,7 +981,9 @@
     "wv": true,
     "city": "Martinsburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/martinsburg/martinsburg-bulldogs/"
+    "schoolUrl": "https://www.maxpreps.com/wv/martinsburg/martinsburg-bulldogs/",
+    "teamId": "64766978-5fe4-441f-be13-c790655631eb",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Meadow Bridge",
@@ -813,7 +991,9 @@
     "wv": true,
     "city": "Meadow Bridge",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/meadow-bridge/meadow-bridge-wildcats/"
+    "schoolUrl": "https://www.maxpreps.com/wv/meadow-bridge/meadow-bridge-wildcats/",
+    "teamId": "ae78281b-9702-4b03-9dff-2397d9a90c0f",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Midland Trail",
@@ -821,7 +1001,9 @@
     "wv": true,
     "city": "Hico",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/hico/midland-trail-patriots/"
+    "schoolUrl": "https://www.maxpreps.com/wv/hico/midland-trail-patriots/",
+    "teamId": "5465c946-af4a-43c0-8b9e-afcd838dc7a6",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Millbrook",
@@ -829,7 +1011,9 @@
     "wv": false,
     "city": "Winchester",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/winchester/millbrook-pioneers/"
+    "schoolUrl": "https://www.maxpreps.com/va/winchester/millbrook-pioneers/",
+    "teamId": "0e3953e0-6dde-4518-94d1-55f7781caa87",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Mingo Central",
@@ -837,7 +1021,9 @@
     "wv": true,
     "city": "Matewan",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/matewan/mingo-central-miners/"
+    "schoolUrl": "https://www.maxpreps.com/wv/matewan/mingo-central-miners/",
+    "teamId": "6737a2b0-27b8-4025-9b27-f9eef37e3cc7",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Montcalm",
@@ -845,7 +1031,9 @@
     "wv": true,
     "city": "Montcalm",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/montcalm/montcalm-generals/"
+    "schoolUrl": "https://www.maxpreps.com/wv/montcalm/montcalm-generals/",
+    "teamId": "94972770-8ccd-4894-9727-efbd7af746cc",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Moorefield",
@@ -853,7 +1041,9 @@
     "wv": true,
     "city": "Moorefield",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/moorefield/moorefield-yellow-jackets/"
+    "schoolUrl": "https://www.maxpreps.com/wv/moorefield/moorefield-yellow-jackets/",
+    "teamId": "99c0776f-373f-48c1-b30a-7f11d3870bce",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Morgantown",
@@ -861,7 +1051,9 @@
     "wv": true,
     "city": "Morgantown",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/morgantown/morgantown-mohigans/"
+    "schoolUrl": "https://www.maxpreps.com/wv/morgantown/morgantown-mohigans/",
+    "teamId": "ff49a7fb-e187-45cf-b43e-ace027e52d55",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Morgantown Christian Academy",
@@ -869,7 +1061,9 @@
     "wv": true,
     "city": "Morgantown",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/morgantown/morgantown-christian-academy-mustangs/"
+    "schoolUrl": "https://www.maxpreps.com/wv/morgantown/morgantown-christian-academy-mustangs/",
+    "teamId": "5fd21607-cb82-4fa4-846b-66abd40f5994",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Mount Hope Christian Academy",
@@ -877,7 +1071,9 @@
     "wv": true,
     "city": "Mount Hope",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/mount-hope/mount-hope-christian-academy-warriors/"
+    "schoolUrl": "https://www.maxpreps.com/wv/mount-hope/mount-hope-christian-academy-warriors/",
+    "teamId": "70ac0ec6-ae5e-4a84-a4ad-b63149ca4278",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Mount View",
@@ -885,7 +1081,9 @@
     "wv": true,
     "city": "Welch",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/welch/mount-view-golden-knights/"
+    "schoolUrl": "https://www.maxpreps.com/wv/welch/mount-view-golden-knights/",
+    "teamId": "ce1ff147-032c-41da-b6a4-354231cb1d8d",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Mountain Mission",
@@ -893,7 +1091,9 @@
     "wv": false,
     "city": "Grundy",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/grundy/mountain-mission-challengers/"
+    "schoolUrl": "https://www.maxpreps.com/va/grundy/mountain-mission-challengers/",
+    "teamId": "7c70e222-661e-432d-a3fa-4367f8823a61",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Mountain Ridge",
@@ -901,7 +1101,9 @@
     "wv": false,
     "city": "Frostburg",
     "state": "MD",
-    "schoolUrl": "https://www.maxpreps.com/md/frostburg/mountain-ridge-miners/"
+    "schoolUrl": "https://www.maxpreps.com/md/frostburg/mountain-ridge-miners/",
+    "teamId": "c9658fa9-a1af-45b6-82f8-84fc2299dad0",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Musselman",
@@ -909,7 +1111,9 @@
     "wv": true,
     "city": "Inwood",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/inwood/musselman-applemen/"
+    "schoolUrl": "https://www.maxpreps.com/wv/inwood/musselman-applemen/",
+    "teamId": "7ec02a77-494f-4451-a0b6-b31ec73c6998",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "New Hope Academy Regional",
@@ -917,7 +1121,9 @@
     "wv": false,
     "city": "Landover Hills",
     "state": "MD",
-    "schoolUrl": "https://www.maxpreps.com/md/landover-hills/new-hope-academy-regional-tigers/"
+    "schoolUrl": "https://www.maxpreps.com/md/landover-hills/new-hope-academy-regional-tigers/",
+    "teamId": "d0598575-4ead-4f20-97e3-7d59160cbe9b",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "New Life Christian Academy",
@@ -925,7 +1131,9 @@
     "wv": true,
     "city": "Summersville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/summersville/new-life-christian-academy-lions/"
+    "schoolUrl": "https://www.maxpreps.com/wv/summersville/new-life-christian-academy-lions/",
+    "teamId": "80ec9e79-6df1-4344-b9ee-d7b945c012a3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Nicholas County",
@@ -933,7 +1141,9 @@
     "wv": true,
     "city": "Summersville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/summersville/nicholas-county-grizzlies/"
+    "schoolUrl": "https://www.maxpreps.com/wv/summersville/nicholas-county-grizzlies/",
+    "teamId": "0df6d648-0051-4881-a7dc-75b7439ecd5d",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Nitro",
@@ -941,7 +1151,9 @@
     "wv": true,
     "city": "Nitro",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/nitro/nitro-wildcats/"
+    "schoolUrl": "https://www.maxpreps.com/wv/nitro/nitro-wildcats/",
+    "teamId": "627cea9b-4b2c-4d3e-bd4c-9071f6c422b1",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "North Marion",
@@ -949,7 +1161,9 @@
     "wv": true,
     "city": "Farmington",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/farmington/north-marion-huskies/"
+    "schoolUrl": "https://www.maxpreps.com/wv/farmington/north-marion-huskies/",
+    "teamId": "b40c2d74-e6db-4be5-b8be-80f2b8a590ff",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Notre Dame",
@@ -957,7 +1171,9 @@
     "wv": true,
     "city": "Clarksburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/clarksburg/notre-dame-fighting-irish/"
+    "schoolUrl": "https://www.maxpreps.com/wv/clarksburg/notre-dame-fighting-irish/",
+    "teamId": "ce6878f8-a201-417f-8574-0b28ef7200d8",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Oak Glen",
@@ -965,7 +1181,9 @@
     "wv": true,
     "city": "New Cumberland",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/new-cumberland/oak-glen-golden-bears/"
+    "schoolUrl": "https://www.maxpreps.com/wv/new-cumberland/oak-glen-golden-bears/",
+    "teamId": "d2ac8757-0237-4298-8006-837a22054a6d",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Oak Hill",
@@ -973,7 +1191,9 @@
     "wv": true,
     "city": "Oak Hill",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/oak-hill/oak-hill-red-devils/"
+    "schoolUrl": "https://www.maxpreps.com/wv/oak-hill/oak-hill-red-devils/",
+    "teamId": "97ff04a7-2c04-4c5e-8cd0-98a85778cdc7",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Ohio Valley Christian",
@@ -981,7 +1201,9 @@
     "wv": false,
     "city": "Gallipolis",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/gallipolis/ohio-valley-christian/"
+    "schoolUrl": "https://www.maxpreps.com/oh/gallipolis/ohio-valley-christian/",
+    "teamId": "071d1512-589a-49fe-8440-051b4a5cb97f",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Our Lady of the Sacred Heart",
@@ -989,7 +1211,9 @@
     "wv": false,
     "city": "Coraopolis",
     "state": "PA",
-    "schoolUrl": "https://www.maxpreps.com/pa/coraopolis/our-lady-of-the-sacred-heart-chargers/"
+    "schoolUrl": "https://www.maxpreps.com/pa/coraopolis/our-lady-of-the-sacred-heart-chargers/",
+    "teamId": "e3bb4f63-5bcd-490f-a1c5-b2dfc393dcf1",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Paintsville",
@@ -997,7 +1221,9 @@
     "wv": false,
     "city": "Paintsville",
     "state": "KY",
-    "schoolUrl": "https://www.maxpreps.com/ky/paintsville/paintsville-tigers/"
+    "schoolUrl": "https://www.maxpreps.com/ky/paintsville/paintsville-tigers/",
+    "teamId": "a251df75-975c-4fbe-a146-23f3b5ec4f33",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Parkersburg",
@@ -1005,7 +1231,9 @@
     "wv": true,
     "city": "Parkersburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/parkersburg/parkersburg-big-reds/"
+    "schoolUrl": "https://www.maxpreps.com/wv/parkersburg/parkersburg-big-reds/",
+    "teamId": "8cdca129-840e-4e33-94ab-8b9422da2596",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Parkersburg Catholic",
@@ -1013,7 +1241,9 @@
     "wv": true,
     "city": "Parkersburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/parkersburg/parkersburg-catholic-crusaders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/parkersburg/parkersburg-catholic-crusaders/",
+    "teamId": "ba83edaf-bf90-43d6-8fb5-5d4b6740f37a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Parkersburg Christian",
@@ -1021,7 +1251,9 @@
     "wv": true,
     "city": "Parkersburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/parkersburg/parkersburg-christian/"
+    "schoolUrl": "https://www.maxpreps.com/wv/parkersburg/parkersburg-christian/",
+    "teamId": "2fdf9f1b-0c5c-4d28-a966-e138c74d53c7",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Parkersburg South",
@@ -1029,7 +1261,9 @@
     "wv": true,
     "city": "Parkersburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/parkersburg/parkersburg-south-patriots/"
+    "schoolUrl": "https://www.maxpreps.com/wv/parkersburg/parkersburg-south-patriots/",
+    "teamId": "51682366-61b8-4b85-b5e3-adc3fd4d61b5",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Paw Paw",
@@ -1037,7 +1271,9 @@
     "wv": true,
     "city": "Paw Paw",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/paw-paw/paw-paw-pirates/"
+    "schoolUrl": "https://www.maxpreps.com/wv/paw-paw/paw-paw-pirates/",
+    "teamId": "c69282b6-8dd3-41bb-b2a0-8952a308de14",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Pendleton County",
@@ -1045,7 +1281,9 @@
     "wv": true,
     "city": "Franklin",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/franklin/pendleton-county-wildcat/"
+    "schoolUrl": "https://www.maxpreps.com/wv/franklin/pendleton-county-wildcat/",
+    "teamId": "5cca30ac-a7f3-42d6-a490-764ff8c9ff7e",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Petersburg",
@@ -1053,7 +1291,9 @@
     "wv": true,
     "city": "Petersburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/petersburg/petersburg-vikings/"
+    "schoolUrl": "https://www.maxpreps.com/wv/petersburg/petersburg-vikings/",
+    "teamId": "03e7fbdd-1779-467e-9140-e5d72d182da1",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Philip Barbour",
@@ -1061,7 +1301,9 @@
     "wv": true,
     "city": "Philippi",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/philippi/philip-barbour-colts/"
+    "schoolUrl": "https://www.maxpreps.com/wv/philippi/philip-barbour-colts/",
+    "teamId": "7579e879-0b84-4b0a-b2ab-33836b0c0368",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "PikeView",
@@ -1069,7 +1311,9 @@
     "wv": true,
     "city": "Princeton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/princeton/pikeview-panthers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/princeton/pikeview-panthers/",
+    "teamId": "0ba43440-d7fb-411d-b834-a4c55e209c42",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Pipestem Christian Academy",
@@ -1077,7 +1321,9 @@
     "wv": true,
     "city": "Pipestem",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/pipestem/pipestem-christian-academy-panthers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/pipestem/pipestem-christian-academy-panthers/",
+    "teamId": "6f90a8bf-aa8e-4005-a90a-20723d7927b0",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Poca",
@@ -1085,7 +1331,9 @@
     "wv": true,
     "city": "Poca",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/poca/poca-the-dots/"
+    "schoolUrl": "https://www.maxpreps.com/wv/poca/poca-the-dots/",
+    "teamId": "adb40a69-f78c-4126-be64-01d18fea372d",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Pocahontas County",
@@ -1093,7 +1341,9 @@
     "wv": true,
     "city": "Dunmore",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/dunmore/pocahontas-county-warriors/"
+    "schoolUrl": "https://www.maxpreps.com/wv/dunmore/pocahontas-county-warriors/",
+    "teamId": "e085531d-5dfe-4020-b784-3ad15aeb8451",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Point Pleasant",
@@ -1101,7 +1351,9 @@
     "wv": true,
     "city": "Point Pleasant",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/point-pleasant/point-pleasant-big-blacks/"
+    "schoolUrl": "https://www.maxpreps.com/wv/point-pleasant/point-pleasant-big-blacks/",
+    "teamId": "c40d0678-567b-45ea-a103-80892b68f42e",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Portsmouth West",
@@ -1109,7 +1361,9 @@
     "wv": false,
     "city": "West Portsmouth",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/west-portsmouth/portsmouth-west-senators/"
+    "schoolUrl": "https://www.maxpreps.com/oh/west-portsmouth/portsmouth-west-senators/",
+    "teamId": "2ca3b790-2b13-479e-9862-131f97148cab",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Potomac Falls",
@@ -1117,7 +1371,9 @@
     "wv": false,
     "city": "Sterling",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/sterling/potomac-falls-panthers/"
+    "schoolUrl": "https://www.maxpreps.com/va/sterling/potomac-falls-panthers/",
+    "teamId": "7b5a40cd-72bb-4d1f-9089-2b124b5425d5",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Preston",
@@ -1125,7 +1381,9 @@
     "wv": true,
     "city": "Kingwood",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/kingwood/preston-knights/"
+    "schoolUrl": "https://www.maxpreps.com/wv/kingwood/preston-knights/",
+    "teamId": "e7baaf57-94b4-423e-acbb-d242e726fb88",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Princeton",
@@ -1133,7 +1391,9 @@
     "wv": true,
     "city": "Princeton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/princeton/princeton-tigers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/princeton/princeton-tigers/",
+    "teamId": "96a58dbe-cdcf-449d-8ccd-bd4ca8ad2649",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Ravenswood",
@@ -1141,7 +1401,9 @@
     "wv": true,
     "city": "Ravenswood",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/ravenswood/ravenswood-red-devils/"
+    "schoolUrl": "https://www.maxpreps.com/wv/ravenswood/ravenswood-red-devils/",
+    "teamId": "22b31002-eef2-49e7-b238-73cabb8e4cc3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Richwood",
@@ -1149,7 +1411,9 @@
     "wv": true,
     "city": "Richwood",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/richwood/richwood-lumberjacks/"
+    "schoolUrl": "https://www.maxpreps.com/wv/richwood/richwood-lumberjacks/",
+    "teamId": "117427af-a1d7-49a5-b8f8-3977332b6e32",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Ripley",
@@ -1157,7 +1421,9 @@
     "wv": true,
     "city": "Ripley",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/ripley/ripley-vikings/"
+    "schoolUrl": "https://www.maxpreps.com/wv/ripley/ripley-vikings/",
+    "teamId": "cb731f06-cc9e-4d70-aa39-a82ac32ac649",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Ripley Christian Academy",
@@ -1165,7 +1431,9 @@
     "wv": true,
     "city": "Ripley",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/ripley/ripley-christian-academy-rhinos/"
+    "schoolUrl": "https://www.maxpreps.com/wv/ripley/ripley-christian-academy-rhinos/",
+    "teamId": "56b52a5b-222b-4ee5-8ca1-4c9a748ce309",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Ritchie County",
@@ -1173,7 +1441,9 @@
     "wv": true,
     "city": "Ellenboro",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/ellenboro/ritchie-county-rebels/"
+    "schoolUrl": "https://www.maxpreps.com/wv/ellenboro/ritchie-county-rebels/",
+    "teamId": "1ece11d7-7467-46db-adae-c9e665274ff9",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "River Valley",
@@ -1189,7 +1459,9 @@
     "wv": true,
     "city": "Bradshaw",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/bradshaw/river-view-raiders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/bradshaw/river-view-raiders/",
+    "teamId": "61d8f76e-bf69-4529-b081-e1e17e1675ce",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Riverside",
@@ -1197,7 +1469,9 @@
     "wv": true,
     "city": "Belle",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/belle/riverside-warriors/"
+    "schoolUrl": "https://www.maxpreps.com/wv/belle/riverside-warriors/",
+    "teamId": "8b8aa0f9-6a96-4848-8f09-2f54c2c79bf1",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Roane County",
@@ -1205,7 +1479,9 @@
     "wv": true,
     "city": "Spencer",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/spencer/roane-county-raiders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/spencer/roane-county-raiders/",
+    "teamId": "f3d5e116-847d-4134-8bd7-0d0ae1d7fbfc",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Robert C. Byrd",
@@ -1213,7 +1489,9 @@
     "wv": true,
     "city": "Clarksburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/clarksburg/robert-c-byrd-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/wv/clarksburg/robert-c-byrd-eagles/",
+    "teamId": "e2f2be82-64a5-44f6-aad0-bda57bc0c7ba",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Rose Hill Christian",
@@ -1221,7 +1499,9 @@
     "wv": false,
     "city": "Ashland",
     "state": "KY",
-    "schoolUrl": "https://www.maxpreps.com/ky/ashland/rose-hill-christian-royals/"
+    "schoolUrl": "https://www.maxpreps.com/ky/ashland/rose-hill-christian-royals/",
+    "teamId": "bb2a184c-68c4-4d5e-a33d-7c590450b575",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Rowan County",
@@ -1229,7 +1509,9 @@
     "wv": false,
     "city": "Morehead",
     "state": "KY",
-    "schoolUrl": "https://www.maxpreps.com/ky/morehead/rowan-county-vikings/"
+    "schoolUrl": "https://www.maxpreps.com/ky/morehead/rowan-county-vikings/",
+    "teamId": "902939fb-6714-497b-ba66-7f1bee4636fd",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Saint James",
@@ -1245,7 +1527,9 @@
     "wv": false,
     "city": "Portsmouth",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/portsmouth/scioto-christian-soldiers/"
+    "schoolUrl": "https://www.maxpreps.com/oh/portsmouth/scioto-christian-soldiers/",
+    "teamId": "56ddf707-d0c7-43be-a219-47323f644815",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Scott",
@@ -1253,7 +1537,9 @@
     "wv": true,
     "city": "Madison",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/madison/scott-skyhawks/"
+    "schoolUrl": "https://www.maxpreps.com/wv/madison/scott-skyhawks/",
+    "teamId": "0b12e19b-aba5-47c9-b2bc-491205c72a85",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Sherman",
@@ -1261,7 +1547,9 @@
     "wv": true,
     "city": "Seth",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/seth/sherman-tide/"
+    "schoolUrl": "https://www.maxpreps.com/wv/seth/sherman-tide/",
+    "teamId": "7c4981aa-6ae7-480e-b30e-9719dca7aa30",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Sissonville",
@@ -1269,7 +1557,9 @@
     "wv": true,
     "city": "Charleston",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/charleston/sissonville-indians/"
+    "schoolUrl": "https://www.maxpreps.com/wv/charleston/sissonville-indians/",
+    "teamId": "cc2d65e6-6cae-440c-b54f-61919399928d",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "South Charleston",
@@ -1277,7 +1567,9 @@
     "wv": true,
     "city": "South Charleston",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/south-charleston/south-charleston-black-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/wv/south-charleston/south-charleston-black-eagles/",
+    "teamId": "49068541-24a4-4005-9907-f0839862adcd",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "South Harrison",
@@ -1285,7 +1577,9 @@
     "wv": true,
     "city": "Lost Creek",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/lost-creek/south-harrison-hawks/"
+    "schoolUrl": "https://www.maxpreps.com/wv/lost-creek/south-harrison-hawks/",
+    "teamId": "6a31cecb-9b1e-4740-bd2c-a3e62dab9fe2",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "South Lakes",
@@ -1293,7 +1587,9 @@
     "wv": false,
     "city": "Reston",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/reston/south-lakes-seahawks/"
+    "schoolUrl": "https://www.maxpreps.com/va/reston/south-lakes-seahawks/",
+    "teamId": "cbcd9543-4c5a-4e99-a6ef-cd4e71cdb113",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Southern",
@@ -1309,7 +1605,9 @@
     "wv": false,
     "city": "Warfordsburg",
     "state": "PA",
-    "schoolUrl": "https://www.maxpreps.com/pa/warfordsburg/southern-fulton-indians/"
+    "schoolUrl": "https://www.maxpreps.com/pa/warfordsburg/southern-fulton-indians/",
+    "teamId": "a158e7b0-8cc1-4b1f-92fc-90a6fafc006b",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Spring Mills",
@@ -1317,7 +1615,9 @@
     "wv": true,
     "city": "Martinsburg",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/martinsburg/spring-mills-cardinals/"
+    "schoolUrl": "https://www.maxpreps.com/wv/martinsburg/spring-mills-cardinals/",
+    "teamId": "eb654c36-21ab-4520-bac2-94d852a87ec3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Spring Valley",
@@ -1325,7 +1625,9 @@
     "wv": true,
     "city": "Huntington",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/huntington/spring-valley-timberwolves/"
+    "schoolUrl": "https://www.maxpreps.com/wv/huntington/spring-valley-timberwolves/",
+    "teamId": "542da16a-d4c9-44c1-aa8d-dcf9af7d1ed0",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "St. Albans",
@@ -1333,7 +1635,9 @@
     "wv": true,
     "city": "St. Albans",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/st-albans/st-albans-red-dragons/"
+    "schoolUrl": "https://www.maxpreps.com/wv/st-albans/st-albans-red-dragons/",
+    "teamId": "f642a75f-3c18-451f-b17f-9f46938b9c60",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "St. Joseph Central",
@@ -1341,7 +1645,9 @@
     "wv": true,
     "city": "Huntington",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/huntington/st-joseph-central-irish/"
+    "schoolUrl": "https://www.maxpreps.com/wv/huntington/st-joseph-central-irish/",
+    "teamId": "68d67a65-6e65-49df-945e-f9cf349bcd24",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "St. Marys",
@@ -1349,7 +1655,9 @@
     "wv": true,
     "city": "St. Marys",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/st-marys/st-marys-blue-devils/"
+    "schoolUrl": "https://www.maxpreps.com/wv/st-marys/st-marys-blue-devils/",
+    "teamId": "5ed0c188-bf24-4e64-9cfe-af741bc2c3f2",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Steubenville",
@@ -1357,7 +1665,9 @@
     "wv": false,
     "city": "Steubenville",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/steubenville/steubenville-big-red/"
+    "schoolUrl": "https://www.maxpreps.com/oh/steubenville/steubenville-big-red/",
+    "teamId": "10f9626c-1dc5-436e-907b-ff4e9d84d299",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Sugar Creek Christian Academy",
@@ -1365,7 +1675,9 @@
     "wv": false,
     "city": "Ironton",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/ironton/sugar-creek-christian-academy-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/oh/ironton/sugar-creek-christian-academy-eagles/",
+    "teamId": "c4aedc0f-20b3-4011-b4ae-298099fa8057",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Summers County",
@@ -1373,7 +1685,9 @@
     "wv": true,
     "city": "Hinton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/hinton/summers-county-bobcats/"
+    "schoolUrl": "https://www.maxpreps.com/wv/hinton/summers-county-bobcats/",
+    "teamId": "0fc20a5b-8ee5-43c9-9015-c5b34e84fa5d",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Summit Christian Academy",
@@ -1381,7 +1695,9 @@
     "wv": true,
     "city": "Princeton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/princeton/summit-christian-academy-falcons/"
+    "schoolUrl": "https://www.maxpreps.com/wv/princeton/summit-christian-academy-falcons/",
+    "teamId": "e080c476-ccfd-4609-b381-5a90d9d0c49f",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "TPLS Christian Academy",
@@ -1389,7 +1705,9 @@
     "wv": false,
     "city": "Richmond",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/richmond/tpls-christian-academy-lions/"
+    "schoolUrl": "https://www.maxpreps.com/va/richmond/tpls-christian-academy-lions/",
+    "teamId": "cfc905b6-b944-4c69-a206-0afcdb7dec09",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Tazewell",
@@ -1397,7 +1715,9 @@
     "wv": false,
     "city": "Tazewell",
     "state": "VA",
-    "schoolUrl": "https://www.maxpreps.com/va/tazewell/tazewell-bulldogs/"
+    "schoolUrl": "https://www.maxpreps.com/va/tazewell/tazewell-bulldogs/",
+    "teamId": "68f14b92-da54-41c5-b0cf-1167a9797ab3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Teays Valley Christian",
@@ -1405,7 +1725,9 @@
     "wv": true,
     "city": "Scott Depot",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/scott-depot/teays-valley-christian-lions/"
+    "schoolUrl": "https://www.maxpreps.com/wv/scott-depot/teays-valley-christian-lions/",
+    "teamId": "1fc464e1-eca3-452a-bbde-c737cdf331e8",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Teays Valley Christian Prep",
@@ -1413,7 +1735,9 @@
     "wv": true,
     "city": "Scott Depot",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/scott-depot/teays-valley-christian-prep-lions/"
+    "schoolUrl": "https://www.maxpreps.com/wv/scott-depot/teays-valley-christian-prep-lions/",
+    "teamId": "cf1d93a7-415a-4aa1-a06b-168d47f5ec01",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "The Linsly School",
@@ -1421,7 +1745,9 @@
     "wv": true,
     "city": "Wheeling",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/wheeling/the-linsly-school-cadets/"
+    "schoolUrl": "https://www.maxpreps.com/wv/wheeling/the-linsly-school-cadets/",
+    "teamId": "847e9975-4e07-4a6c-94e3-a9f4cac6a108",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Tolsia",
@@ -1429,7 +1755,9 @@
     "wv": true,
     "city": "Fort Gay",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/fort-gay/tolsia-rebels/"
+    "schoolUrl": "https://www.maxpreps.com/wv/fort-gay/tolsia-rebels/",
+    "teamId": "bb2e3cd3-325e-4b2b-a864-108061ac6714",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Toronto",
@@ -1437,7 +1765,9 @@
     "wv": false,
     "city": "Toronto",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/toronto/toronto-red-knights/"
+    "schoolUrl": "https://www.maxpreps.com/oh/toronto/toronto-red-knights/",
+    "teamId": "8183364a-804d-44cc-96f8-7b393bdb489a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Tri-County HomeSchool",
@@ -1445,7 +1775,9 @@
     "wv": true,
     "city": "Kenna",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/kenna/tri-county-homeschool-crusaders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/kenna/tri-county-homeschool-crusaders/",
+    "teamId": "9c95e8d4-70fa-4cb2-9fdd-24f111d3f9f0",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Tri-State HomeSchool",
@@ -1453,7 +1785,9 @@
     "wv": true,
     "city": "Huntington",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/huntington/tri-state-homeschool-falcons/"
+    "schoolUrl": "https://www.maxpreps.com/wv/huntington/tri-state-homeschool-falcons/",
+    "teamId": "a2143819-b3be-4a82-b1dd-1fd01f1635fc",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Trinity Christian",
@@ -1461,7 +1795,9 @@
     "wv": true,
     "city": "Morgantown",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/morgantown/trinity-christian-warriors/"
+    "schoolUrl": "https://www.maxpreps.com/wv/morgantown/trinity-christian-warriors/",
+    "teamId": "94441322-2174-4aa4-a95c-d53447d951eb",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Tucker County",
@@ -1469,7 +1805,9 @@
     "wv": true,
     "city": "Hambleton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/hambleton/tucker-county-mountain-lions/"
+    "schoolUrl": "https://www.maxpreps.com/wv/hambleton/tucker-county-mountain-lions/",
+    "teamId": "f22b9716-a122-4354-a737-bf69d99e3ee9",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Tug Valley",
@@ -1477,7 +1815,9 @@
     "wv": true,
     "city": "Williamson",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/williamson/tug-valley-panthers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/williamson/tug-valley-panthers/",
+    "teamId": "cbd18160-04bc-4747-824b-1e6f516eda38",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Tygarts Valley",
@@ -1485,7 +1825,9 @@
     "wv": true,
     "city": "Mill Creek",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/mill-creek/tygarts-valley-bulldogs/"
+    "schoolUrl": "https://www.maxpreps.com/wv/mill-creek/tygarts-valley-bulldogs/",
+    "teamId": "1657af9d-0bc1-4bb4-99f2-fc88295abc65",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Tyler",
@@ -1493,7 +1835,9 @@
     "wv": true,
     "city": "Sistersville",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/sistersville/tyler-knights/"
+    "schoolUrl": "https://www.maxpreps.com/wv/sistersville/tyler-knights/",
+    "teamId": "6d757595-1ddb-4716-860e-e05d10deb550",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Union",
@@ -1501,7 +1845,9 @@
     "wv": true,
     "city": "Mount Storm",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/mount-storm/union-tigers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/mount-storm/union-tigers/",
+    "teamId": "b3f680f4-5574-44ec-94e0-2f08f1fd7f5a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Union Local",
@@ -1509,7 +1855,9 @@
     "wv": false,
     "city": "Belmont",
     "state": "OH",
-    "schoolUrl": "https://www.maxpreps.com/oh/belmont/union-local-jets/"
+    "schoolUrl": "https://www.maxpreps.com/oh/belmont/union-local-jets/",
+    "teamId": "3e44cf1b-c29c-4690-b38b-25324dcd2d07",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "University",
@@ -1517,7 +1865,9 @@
     "wv": true,
     "city": "Morgantown",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/morgantown/university-hawks/"
+    "schoolUrl": "https://www.maxpreps.com/wv/morgantown/university-hawks/",
+    "teamId": "54ddbbd2-474a-4db4-b8e0-116a98444434",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "VSDB",
@@ -1533,7 +1883,9 @@
     "wv": true,
     "city": "Pine Grove",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/pine-grove/valley-lumberjacks/"
+    "schoolUrl": "https://www.maxpreps.com/wv/pine-grove/valley-lumberjacks/",
+    "teamId": "880f401c-c2c8-45b0-ad44-e724c1f31269",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Van",
@@ -1541,7 +1893,9 @@
     "wv": true,
     "city": "Van",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/van/van-bulldogs/"
+    "schoolUrl": "https://www.maxpreps.com/wv/van/van-bulldogs/",
+    "teamId": "1fee2610-3a36-4c44-9d6d-4541bd975022",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Victory Baptist Academy",
@@ -1549,7 +1903,9 @@
     "wv": true,
     "city": "Beaver",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/beaver/victory-baptist-academy-saints/"
+    "schoolUrl": "https://www.maxpreps.com/wv/beaver/victory-baptist-academy-saints/",
+    "teamId": "2b00720c-f0e3-4645-a324-095a719a4495",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "WPSD",
@@ -1565,7 +1921,9 @@
     "wv": true,
     "city": "Romney",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/romney/west-virginia-school-for-the-deaf-and-blind-black-bears/"
+    "schoolUrl": "https://www.maxpreps.com/wv/romney/west-virginia-school-for-the-deaf-and-blind-black-bears/",
+    "teamId": "a61500e1-3e70-4485-b2f6-c7a63862193a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Wahama",
@@ -1573,7 +1931,9 @@
     "wv": true,
     "city": "Mason",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/mason/wahama-white-falcons/"
+    "schoolUrl": "https://www.maxpreps.com/wv/mason/wahama-white-falcons/",
+    "teamId": "65077a9e-e060-4bb9-bb5a-8cd066b524ab",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Washington",
@@ -1581,7 +1941,9 @@
     "wv": true,
     "city": "Charles Town",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/charles-town/washington-patriots/"
+    "schoolUrl": "https://www.maxpreps.com/wv/charles-town/washington-patriots/",
+    "teamId": "064f9a10-519b-49fe-9f4c-869677e0dbcc",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Wayne",
@@ -1589,7 +1951,9 @@
     "wv": true,
     "city": "Wayne",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/wayne/wayne-pioneers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/wayne/wayne-pioneers/",
+    "teamId": "b2be1d11-7659-4cce-9215-30aee5749971",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Webster County",
@@ -1597,7 +1961,9 @@
     "wv": true,
     "city": "Upper Glade",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/upper-glade/webster-county-highlanders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/upper-glade/webster-county-highlanders/",
+    "teamId": "ad8a3f1e-4508-43b5-bcab-b947899c2c4a",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Weir",
@@ -1605,7 +1971,9 @@
     "wv": true,
     "city": "Weirton",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/weirton/weir-red-riders/"
+    "schoolUrl": "https://www.maxpreps.com/wv/weirton/weir-red-riders/",
+    "teamId": "6351674b-d4ca-45c2-b4a2-694c5bb5d897",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Wesley Christian",
@@ -1613,7 +1981,9 @@
     "wv": false,
     "city": "Allen",
     "state": "KY",
-    "schoolUrl": "https://www.maxpreps.com/ky/allen/wesley-christian-circuit-riders/"
+    "schoolUrl": "https://www.maxpreps.com/ky/allen/wesley-christian-circuit-riders/",
+    "teamId": "f605e6ba-d46f-4f63-a064-bfe8b61e7cc3",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "West Charlotte",
@@ -1621,7 +1991,9 @@
     "wv": false,
     "city": "Charlotte",
     "state": "NC",
-    "schoolUrl": "https://www.maxpreps.com/nc/charlotte/west-charlotte-mighty-lions/"
+    "schoolUrl": "https://www.maxpreps.com/nc/charlotte/west-charlotte-mighty-lions/",
+    "teamId": "c15c495c-1bd9-495e-a009-54be686d3de9",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "West Greene",
@@ -1637,7 +2009,9 @@
     "wv": true,
     "city": "Logan",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/logan/west-logan-christian-academy-warriors/"
+    "schoolUrl": "https://www.maxpreps.com/wv/logan/west-logan-christian-academy-warriors/",
+    "teamId": "a59eec51-460a-4174-bad8-bce04e912385",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Westside",
@@ -1645,7 +2019,9 @@
     "wv": true,
     "city": "Clear Fork",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/clear-fork/westside-renegades/"
+    "schoolUrl": "https://www.maxpreps.com/wv/clear-fork/westside-renegades/",
+    "teamId": "27c9ec4a-7fb1-4dac-8f4a-c661a19a45ba",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Wheeling Central Catholic",
@@ -1653,7 +2029,9 @@
     "wv": true,
     "city": "Wheeling",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/wheeling/wheeling-central-catholic-maroon-knights/"
+    "schoolUrl": "https://www.maxpreps.com/wv/wheeling/wheeling-central-catholic-maroon-knights/",
+    "teamId": "b4a3bf17-60db-4dd8-b65a-40ed00c48fa7",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Wheeling Park",
@@ -1661,7 +2039,9 @@
     "wv": true,
     "city": "Wheeling",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/wheeling/wheeling-park-patriots/"
+    "schoolUrl": "https://www.maxpreps.com/wv/wheeling/wheeling-park-patriots/",
+    "teamId": "f4cf6873-af8d-4366-ace9-f30008dedd04",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Williamstown",
@@ -1669,7 +2049,9 @@
     "wv": true,
     "city": "Williamstown",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/williamstown/williamstown-yellowjackets/"
+    "schoolUrl": "https://www.maxpreps.com/wv/williamstown/williamstown-yellowjackets/",
+    "teamId": "82c79814-63ca-45c8-8d8c-438739f32c68",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Winfield",
@@ -1677,7 +2059,9 @@
     "wv": true,
     "city": "Winfield",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/winfield/winfield-generals/"
+    "schoolUrl": "https://www.maxpreps.com/wv/winfield/winfield-generals/",
+    "teamId": "2ecbced9-e225-4d74-90f7-758d5af33463",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Wirt County",
@@ -1685,7 +2069,9 @@
     "wv": true,
     "city": "Elizabeth",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/elizabeth/wirt-county-tigers/"
+    "schoolUrl": "https://www.maxpreps.com/wv/elizabeth/wirt-county-tigers/",
+    "teamId": "1d21e70a-109d-47fb-9a6b-c6e1ba86949c",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Wood County Christian",
@@ -1693,7 +2079,9 @@
     "wv": true,
     "city": "Williamstown",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/williamstown/wood-county-christian-wildcat/"
+    "schoolUrl": "https://www.maxpreps.com/wv/williamstown/wood-county-christian-wildcat/",
+    "teamId": "4d765772-26e1-4549-ae52-ed30ca2abb22",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Woodrow Wilson",
@@ -1701,7 +2089,9 @@
     "wv": true,
     "city": "Beckley",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/beckley/woodrow-wilson-flying-eagles/"
+    "schoolUrl": "https://www.maxpreps.com/wv/beckley/woodrow-wilson-flying-eagles/",
+    "teamId": "12e51319-6334-4aef-b162-f02b51b4aeca",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   },
   {
     "name": "Wyoming East",
@@ -1709,6 +2099,8 @@
     "wv": true,
     "city": "New Richmond",
     "state": "WV",
-    "schoolUrl": "https://www.maxpreps.com/wv/new-richmond/wyoming-east-warriors/"
+    "schoolUrl": "https://www.maxpreps.com/wv/new-richmond/wyoming-east-warriors/",
+    "teamId": "fe4cef51-98ea-4b63-bc1a-10c720d7f634",
+    "sportSeasonId": "a5dadf08-21fb-4889-bd84-1d0c6816e29a"
   }
 ]
