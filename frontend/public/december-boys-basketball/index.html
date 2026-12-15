@@ -541,7 +541,7 @@
     function gameDay(game) {
       return "2026-12-" + String(game.d).padStart(2, "0");
     }
-    function ensureScores() {
+    function ensureScores(attempt) {
       if (scoreBoard || scoresPending) return;
       scoresPending = true;
       fetch(API + "/scores")
@@ -550,10 +550,21 @@
           return response.json();
         })
         .then((data) => {
+          scoresPending = false;
+          const empty = !data || !data.scores || !Object.keys(data.scores).length;
+          if (empty && !attempt) {
+            setTimeout(() => ensureScores(1), 2000);
+            return;
+          }
           scoreBoard = data && data.scores ? data : { through: "", scores: {}, failed: true, note: "MaxPreps scores did not load. The posted slate is still here." };
           if (!board) render();
         })
         .catch(() => {
+          scoresPending = false;
+          if (!attempt) {
+            setTimeout(() => ensureScores(1), 2000);
+            return;
+          }
           scoreBoard = { through: "", scores: {}, failed: true, note: "MaxPreps scores did not load. The posted slate is still here." };
           if (!board) render();
         });

@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -248,7 +250,41 @@ def _client() -> httpx.Client:
         timeout=20,
         follow_redirects=False,
         headers={"User-Agent": USER_AGENT},
+        limits=httpx.Limits(max_connections=12, max_keepalive_connections=12),
     )
+
+
+def _scores_path() -> Path:
+    raw = os.environ.get("FND_DATA_DIR", "").strip()
+    root = Path(raw) if raw else Path(__file__).resolve().parent.parent
+    return root / "december-scores.json"
+
+
+def _read_saved_scores() -> dict | None:
+    seed = Path(__file__).resolve().parent.parent / "december-scores.json"
+    paths = [_scores_path()]
+    if seed not in paths:
+        paths.append(seed)
+    for path in paths:
+        try:
+            data = json.loads(path.read_text())
+        except Exception:
+            continue
+        scores = data.get("scores") if isinstance(data, dict) else None
+        if isinstance(scores, dict) and scores and isinstance(data.get("through"), str):
+            return data
+    return None
+
+
+def _write_saved_scores(value: dict) -> None:
+    path = _scores_path()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix(".json.tmp")
+        temporary.write_text(json.dumps(value))
+        temporary.replace(path)
+    except Exception:
+        logging.warning("Could not save the December scoreboard", exc_info=True)
 
 
 def _build_id(client: httpx.Client, force: bool = False) -> str:
@@ -491,9 +527,10 @@ def _decode_api(payload: dict, team_id: str) -> list[dict]:
     return games
 
 
-def _fetch_schedule(client: httpx.Client, team: dict) -> list[dict]:
+def _fetch_schedule(client: httpx.Client, team: dict, paced: bool = True) -> list[dict]:
     team_id, season_id = _team_ids(client, team)
-    _pace()
+    if paced:
+        _pace()
     response = client.get(
         SCHEDULE_API,
         params={"teamId": team_id, "sportSeasonId": season_id},
@@ -510,7 +547,7 @@ def _fetch_schedule(client: httpx.Client, team: dict) -> list[dict]:
     return _decode_api(payload, team_id)
 
 
-def _load_schedule(client: httpx.Client, team: dict, through: str) -> dict:
+def _load_schedule(client: httpx.Client, team: dict, through: str, paced: bool = True) -> dict:
     slug = team["slug"]
     with _lock:
         hit = _schedule_cache.get(slug)
@@ -544,7 +581,7 @@ def _load_schedule(client: httpx.Client, team: dict, through: str) -> dict:
                 stored = {
                     "through": through,
                     "updatedAt": datetime.now(timezone.utc).isoformat(),
-                    "games": _fetch_schedule(client, team),
+                    "games": _fetch_schedule(client, team, paced=paced),
                     "note": None,
                 }
             except MissingSchedule:
@@ -663,14 +700,23 @@ def _compute_scores(through: str) -> dict:
             chosen[pick["slug"]] = pick
     loaded = []
     failed = 0
+
+    def pull(team: dict):
+        try:
+            return team, _load_schedule(client, team, through, paced=False), None
+        except Exception as exc:
+            return team, None, exc
+
     with _client() as client:
-        for team in chosen.values():
-            try:
-                loaded.append((team, _load_schedule(client, team, through)))
-            except Exception as exc:
-                failed += 1
-                if failed == 1:
-                    logging.warning("December schedule failed for %s: %s", team["slug"], exc)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(pull, list(chosen.values())))
+    for team, schedule, exc in results:
+        if exc is not None or schedule is None:
+            failed += 1
+            if failed == 1:
+                logging.warning("December schedule failed for %s: %s", team["slug"], exc)
+            continue
+        loaded.append((team, schedule))
     scores: dict[str, dict] = {}
     for team, schedule in loaded:
         for contest in schedule["games"]:
@@ -720,6 +766,21 @@ def _compute_scores(through: str) -> dict:
     }
 
 
+def _keep_scores(value: dict) -> dict:
+    global _scores_cache
+    if value.get("failed") and not value.get("scores"):
+        saved = _read_saved_scores()
+        if saved:
+            kept = dict(saved)
+            kept["note"] = "Showing the last scores that loaded. MaxPreps did not return a new board just now."
+            return kept
+        return value
+    with _lock:
+        _scores_cache = (value["through"], value)
+    _write_saved_scores(value)
+    return value
+
+
 def december_scores() -> dict:
     global _scores_cache, _scores_box
     through = score_through()
@@ -740,16 +801,27 @@ def december_scores() -> dict:
         if box["value"] is None:
             raise RuntimeError("MaxPreps did not answer.")
         return box["value"]
+    saved = _read_saved_scores()
+    if saved and saved.get("through") == through:
+        with _lock:
+            _scores_cache = (through, saved)
+        box["value"] = saved
+        box["ready"].set()
+        with _lock:
+            if _scores_box is box:
+                _scores_box = None
+        return saved
     try:
-        value = _compute_scores(through)
+        value = _keep_scores(_compute_scores(through))
         box["value"] = value
-        # A total miss is usually MaxPreps changing shape. Don't pin that empty
-        # board until the next night, or the slate stays blank all day.
-        if not (value.get("failed") and not value["scores"]):
-            with _lock:
-                _scores_cache = (through, value)
         return value
     except Exception as exc:
+        saved = _read_saved_scores()
+        if saved:
+            kept = dict(saved)
+            kept["note"] = "Showing the last scores that loaded. MaxPreps did not return a new board just now."
+            box["value"] = kept
+            return kept
         box["error"] = exc
         raise
     finally:
