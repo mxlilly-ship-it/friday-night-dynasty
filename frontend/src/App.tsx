@@ -239,7 +239,7 @@ export default function App({ devNoFirebase = false }: AppProps) {
   const [showTrialPurchaseModal, setShowTrialPurchaseModal] = useState(false)
   const inLocalRuntime = Boolean(localBundle) && (isBrowserSaveId(saveId) || isMultiplayerSaveId(saveId))
   const needsBillingPurchase = Boolean(
-    billingStatus?.billing_required && !billingStatus?.entitled && !billingStatus?.trial_available,
+    billingStatus?.billing_required && !billingStatus?.entitled,
   )
   const onFreeTrial = Boolean(
     billingStatus?.billing_required && !billingStatus?.entitled && billingStatus?.trial_available,
@@ -1666,6 +1666,52 @@ export default function App({ devNoFirebase = false }: AppProps) {
     }
   }
 
+  async function onLoadSaveClick() {
+    setError('')
+    setScreen('load')
+    await loadBrowserSaveList()
+    if (token) await loadCloudSaves()
+  }
+
+  async function onNewSaveClick() {
+    setError('')
+    if (token && !(await validateSession())) {
+      expireSession()
+      setScreen('new')
+      return
+    }
+    if (token) {
+      await syncBillingAccess()
+    }
+    setScreen('new')
+  }
+
+  async function onPurchaseClick() {
+    setError('')
+    setSuccessMessage('')
+    if (!token) {
+      setScreen('purchase')
+      return
+    }
+    if (!(await validateSession())) {
+      expireSession()
+      setScreen('purchase')
+      return
+    }
+    const status = await refreshBillingStatus()
+    if (status?.entitled) {
+      setSuccessMessage('Your account already has full access.')
+      setScreen('purchase')
+      return
+    }
+    if (status && !status.billing_required) {
+      setSuccessMessage('Billing is not required on this server yet.')
+      setScreen('purchase')
+      return
+    }
+    await startCheckout()
+  }
+
   function dismissTipJarAsk() {
     localStorage.setItem(TIP_JAR_ASK_SEEN_KEY, '1')
     setShowTipJarAsk(false)
@@ -1685,6 +1731,15 @@ export default function App({ devNoFirebase = false }: AppProps) {
     setShowSupportContact(true)
   }
 
+  const titleNavRef = useRef({
+    onNewSaveClick,
+    onLoadSaveClick,
+    onPurchaseClick,
+    onTipClick,
+    onMultiplayerClick: () => setScreen('multiplayer'),
+  })
+  titleNavRef.current = { onNewSaveClick, onLoadSaveClick, onPurchaseClick, onTipClick, onMultiplayerClick }
+
   useEffect(() => {
     if (screen !== 'title') setShowScreenshotsGallery(false)
   }, [screen])
@@ -1694,7 +1749,12 @@ export default function App({ devNoFirebase = false }: AppProps) {
       if (e.origin !== window.location.origin) return
       const d = e.data as { type?: string; action?: string } | null
       if (!d || d.type !== 'fnd-title') return
-      if (d.action === 'screenshots') setShowScreenshotsGallery(true)
+      if (d.action === 'new') void titleNavRef.current.onNewSaveClick()
+      else if (d.action === 'load') void titleNavRef.current.onLoadSaveClick()
+      else if (d.action === 'purchase') void titleNavRef.current.onPurchaseClick()
+      else if (d.action === 'tip') titleNavRef.current.onTipClick()
+      else if (d.action === 'multiplayer') void titleNavRef.current.onMultiplayerClick()
+      else if (d.action === 'screenshots') setShowScreenshotsGallery(true)
       else if (d.action === 'support') setShowSupportContact(true)
     }
     window.addEventListener('message', onMessage)
@@ -2763,8 +2823,8 @@ export default function App({ devNoFirebase = false }: AppProps) {
               </h2>
               <p style={{ margin: '0 0 1rem', color: '#9ca3af', fontSize: '0.9rem' }}>
                 {billingStatus?.trial_completed
-                  ? "You've finished your free season — from preseason through schedule release. Purchase once to continue your dynasty into year two and beyond."
-                  : 'A one-time purchase unlocks Friday Night Dynasty for your account — full dynasty play with no season limit. Your first season is free.'}
+                  ? 'Purchase once to continue your dynasty.'
+                  : 'A $5 one-time purchase unlocks Friday Night Dynasty on this account — New, Load, and Multiplayer.'}
               </p>
               <p style={{ margin: '0 0 1rem', color: '#9ca3af', fontSize: '0.82rem', lineHeight: 1.45 }}>
                 {REFUND_POLICY_SHORT}
@@ -2780,7 +2840,7 @@ export default function App({ devNoFirebase = false }: AppProps) {
                     disabled={billingBusy}
                     onClick={() => void startCheckout()}
                   >
-                    {billingBusy ? 'Redirecting to checkout…' : 'Buy now — secure checkout'}
+                    {billingBusy ? 'Redirecting to checkout…' : 'Buy now — $5'}
                   </button>
                   <button
                     type="button"
@@ -2875,7 +2935,7 @@ export default function App({ devNoFirebase = false }: AppProps) {
           <iframe
             className="fnd-title-iframe"
             title="Friday Night Dynasty"
-            src={`${import.meta.env.BASE_URL}fnd_homepage.html?v=20261117b`}
+            src={`${import.meta.env.BASE_URL}fnd_homepage.html?v=20261224a`}
           />
           <button
             type="button"
@@ -3079,9 +3139,9 @@ export default function App({ devNoFirebase = false }: AppProps) {
             <button type="button" className="fnd-back" onClick={goTitle}>
               ← Back
             </button>
-            <h2>Tip jar</h2>
+            <h2>Buy Friday Night Dynasty — $5</h2>
             <p style={{ margin: '0 0 1rem', color: '#9ca3af', fontSize: '0.9rem' }}>
-              The game is free. Tips are optional and help keep Friday Night Dynasty going.
+              One-time purchase. Sign in, then checkout unlocks New, Load, and Multiplayer on this account.
             </p>
             <p style={{ margin: '0 0 1rem', color: '#9ca3af', fontSize: '0.82rem', lineHeight: 1.45 }}>
               {REFUND_POLICY_SHORT}
@@ -3163,11 +3223,9 @@ export default function App({ devNoFirebase = false }: AppProps) {
             <button type="button" className="fnd-back" onClick={goTitle}>
               ← Back
             </button>
-            <h2>Tip jar</h2>
+            <h2>Buy Friday Night Dynasty — $5</h2>
             <p style={{ margin: '0 0 1rem', color: '#9ca3af', fontSize: '0.9rem' }}>
-              {TIP_JAR_URL
-                ? `Thanks for supporting Friday Night Dynasty, ${username}.`
-                : `The game is free for ${username}. Tip jar link is not configured yet.`}
+              One-time purchase for {username}. This unlocks the game on this account.
             </p>
             <p style={{ margin: '0 0 1rem', color: '#9ca3af', fontSize: '0.82rem', lineHeight: 1.45 }}>
               {REFUND_POLICY_SHORT}
@@ -3181,7 +3239,7 @@ export default function App({ devNoFirebase = false }: AppProps) {
             ) : billingStatus && !billingStatus.billing_required ? (
               <div>
                 <p style={{ color: '#9ca3af', fontSize: '0.9rem', margin: '0 0 1rem' }}>
-                  The game is free to play. Tips are optional.
+                  Billing is not required on this server. You can play without paying.
                 </p>
                 {TIP_JAR_URL ? (
                   <button
@@ -3203,7 +3261,7 @@ export default function App({ devNoFirebase = false }: AppProps) {
                   disabled={billingBusy}
                   onClick={() => void startCheckout()}
                 >
-                  {billingBusy ? 'Redirecting to checkout…' : 'Buy now — secure checkout'}
+                  {billingBusy ? 'Redirecting to checkout…' : 'Buy now — $5'}
                 </button>
                 <button
                   type="button"
@@ -3243,7 +3301,7 @@ export default function App({ devNoFirebase = false }: AppProps) {
             <p style={{ margin: '0 0 1rem', color: '#9ca3af', fontSize: '0.9rem' }}>
               {devNoFirebase
                 ? 'Local dev mode: enter a coach name (no Firebase). Dynasties save in this browser and on the API when you create a save.'
-                : 'Log in to create a new dynasty. The game is free to play.'}
+                : 'Log in to create a new dynasty. The game is $5 one-time.'}
             </p>
             {devNoFirebase ? (
               <div className="fnd-login-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
@@ -3342,9 +3400,8 @@ export default function App({ devNoFirebase = false }: AppProps) {
             </button>
             <h2>Unlock Friday Night Dynasty</h2>
             <p style={{ margin: '0 0 1rem', color: '#9ca3af', fontSize: '0.9rem' }}>
-              You&apos;ve used your free season on{' '}
-              <strong style={{ color: '#d0d4dc' }}>{username}</strong>. Purchase once to continue your dynasty and
-              start new saves.
+              A $5 one-time purchase unlocks Friday Night Dynasty for{' '}
+              <strong style={{ color: '#d0d4dc' }}>{username}</strong>.
             </p>
             <p style={{ margin: '0 0 1rem', color: '#9ca3af', fontSize: '0.82rem', lineHeight: 1.45 }}>
               {REFUND_POLICY_SHORT}
@@ -3360,7 +3417,7 @@ export default function App({ devNoFirebase = false }: AppProps) {
                   disabled={billingBusy}
                   onClick={() => void startCheckout()}
                 >
-                  {billingBusy ? 'Redirecting to checkout…' : 'Buy now — secure checkout'}
+                  {billingBusy ? 'Redirecting to checkout…' : 'Buy now — $5'}
                 </button>
                 <button
                   type="button"
@@ -3393,8 +3450,7 @@ export default function App({ devNoFirebase = false }: AppProps) {
                   maxWidth: 560,
                 }}
               >
-                The game is <strong style={{ color: '#d0d4dc' }}>free to play</strong> — tip jar is optional if you
-                want to support development.
+                Friday Night Dynasty is <strong style={{ color: '#d0d4dc' }}>$5 one-time</strong> on this account.
               </p>
             ) : null}
             <NewSaveFlow

@@ -51,12 +51,10 @@ def mark_trial_completed(user_id: str) -> None:
 
 
 def user_can_play(user_id: str) -> bool:
-    """Full purchase, or one free season not yet finished."""
+    """Full purchase required when billing is on."""
     if not billing_required():
         return True
-    if user_is_entitled(user_id):
-        return True
-    return not user_trial_completed(user_id)
+    return user_is_entitled(user_id)
 
 
 def check_trial_before_year2_preseason(user_id: Optional[str]) -> None:
@@ -120,7 +118,7 @@ def get_entitlement_status(user_id: str) -> Dict[str, Any]:
             "entitled": False,
             "purchased_at": None,
             "trial_completed": False,
-            "trial_available": billing_required(),
+            "trial_available": False,
         }
     entitled = bool(int(row["entitlement_active"] or 0))
     trial_done = user_trial_completed(user_id)
@@ -129,7 +127,7 @@ def get_entitlement_status(user_id: str) -> Dict[str, Any]:
         "purchased_at": int(row["purchased_at"]) if row["purchased_at"] else None,
         "stripe_customer_id": row["stripe_customer_id"] or None,
         "trial_completed": trial_done,
-        "trial_available": billing_required() and not entitled and not trial_done,
+        "trial_available": False,
     }
 
 

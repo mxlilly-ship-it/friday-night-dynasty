@@ -2,7 +2,7 @@ export const SUPPORT_CONTACT_EMAIL = 'mxlilly@gmail.com'
 
 /** Shown on purchase screens and refund support form. */
 export const REFUND_POLICY_SHORT =
-  'The game is free to play. Tips are optional. Past purchases: request a refund within 5 days by emailing mxlilly@gmail.com (or Help & support → Refund request).'
+  'Friday Night Dynasty is $5 one-time. Request a refund within 5 days by emailing mxlilly@gmail.com (or Help & support → Refund request).'
 
 export const GOOGLE_ADS_DATA_URL = 'https://policies.google.com/technologies/partner-sites'
 
@@ -47,7 +47,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       title: '2. Description of Service',
       paragraphs: [
         'Friday Night Dynasty is a browser-based football simulation game that allows users to manage teams, simulate games, and interact with game data. The Game is currently in beta, and features may change at any time.',
-        'Friday Night Dynasty is free to play, including single-player dynasties and multiplayer leagues. Optional tips help support continued development. We reserve the right to modify, suspend, or discontinue the Game at any time without notice.',
+        'Friday Night Dynasty is a $5 one-time purchase, including single-player dynasties and multiplayer leagues. We reserve the right to modify, suspend, or discontinue the Game at any time without notice.',
       ],
     },
     {
@@ -75,7 +75,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     {
       title: '5. Tips, Purchases & Refunds',
       paragraphs: [
-        'Friday Night Dynasty is free to play. Tips and donations are optional and do not unlock extra features unless we clearly say otherwise.',
+        'Friday Night Dynasty is $5 one-time. That purchase unlocks the Game on your account.',
         'If you previously purchased access, that purchase remains recognized for your account. For refund questions on a past purchase, email mxlilly@gmail.com or use Help & support within 5 days of the charge date.',
         'Approved refunds for paid purchases are processed through Stripe. Tips through third-party tip jars follow that service’s own refund rules.',
       ],

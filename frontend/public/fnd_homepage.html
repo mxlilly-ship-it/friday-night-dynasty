@@ -471,15 +471,22 @@
       <p class="version">v-Beta</p>
 
       <div class="season-close">
-        <p>Thank you for playing this season.</p>
-        <p>
-          If you want access to the game, email me at
-          <a href="mailto:mxlilly@gmail.com">Mxlilly@gmail.com</a>.
-        </p>
-        <p>The game is available for purchase.</p>
+        <p>$5 one-time to play.</p>
         <p class="fnd27">FND 27 has been announced. Updates coming soon.</p>
       </div>
       <div class="btn-row">
+        <button class="game-btn" id="btn-new" onclick="startNew()">
+          <span class="fill"></span>New
+        </button>
+        <button class="game-btn" id="btn-load" onclick="loadGame()">
+          <span class="fill"></span>Load
+        </button>
+        <button class="game-btn" id="btn-multiplayer" onclick="startMultiplayer()">
+          <span class="fill"></span>Multiplayer
+        </button>
+        <button class="game-btn game-btn--wide" id="btn-purchase" onclick="startPurchase()">
+          <span class="fill"></span>Buy — $5
+        </button>
         <button class="game-btn game-btn--wide" id="btn-screenshots" onclick="showScreenshots()">
           <span class="fill"></span>Screenshots
         </button>
@@ -517,7 +524,7 @@
     function showScreenshots() { fndPost('screenshots'); }
     function showSupport() { fndPost('support'); }
     function startTip() { fndPost('tip'); }
-    function startPurchase() { fndPost('tip'); }
+    function startPurchase() { fndPost('purchase'); }
   </script>
 </body>
 </html>

@@ -186,10 +186,9 @@ function AboutArticle() {
       <section>
         <h2>Available for purchase</h2>
         <p>
-          Thank you for playing this season. The game is available for purchase. If you want access,
-          email <a href="mailto:mxlilly@gmail.com">Mxlilly@gmail.com</a>. FND 27 has been announced,
-          with updates coming soon. The privacy policy explains
-          what the site collects and how advertising cookies work.
+          Friday Night Dynasty is $5 one-time. Sign in, then buy to unlock New, Load, and
+          Multiplayer on your account. FND 27 has been announced, with updates coming soon. The
+          privacy policy explains what the site collects and how advertising cookies work.
         </p>
       </section>
     </article>
