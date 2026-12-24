@@ -1738,7 +1738,13 @@ export default function App({ devNoFirebase = false }: AppProps) {
     onTipClick,
     onMultiplayerClick: () => setScreen('multiplayer'),
   })
-  titleNavRef.current = { onNewSaveClick, onLoadSaveClick, onPurchaseClick, onTipClick, onMultiplayerClick }
+  titleNavRef.current = {
+    onNewSaveClick,
+    onLoadSaveClick,
+    onPurchaseClick,
+    onTipClick,
+    onMultiplayerClick: () => setScreen('multiplayer'),
+  }
 
   useEffect(() => {
     if (screen !== 'title') setShowScreenshotsGallery(false)
