@@ -77,7 +77,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       paragraphs: [
         'Friday Night Dynasty is $5 one-time. That purchase unlocks the Game on your account.',
         'If you previously purchased access, that purchase remains recognized for your account. For refund questions on a past purchase, email mxlilly@gmail.com or use Help & support within 5 days of the charge date.',
-        'Approved refunds for paid purchases are processed through Stripe. Tips through third-party tip jars follow that service’s own refund rules.',
+        'Approved refunds for paid purchases are processed through Stripe.',
       ],
     },
     {

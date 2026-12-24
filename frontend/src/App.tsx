@@ -34,11 +34,9 @@ import { getAuthInstance, resetPassword } from './auth.js'
 import SignupTermsConsent from './SignupTermsConsent'
 import ScreenshotsGallery from './ScreenshotsGallery'
 import SupportContactModal from './SupportContactModal'
-import TipJarAskModal from './TipJarAskModal'
 import { getOrCreateDeviceId } from './deviceId.js'
 import { confirmCheckoutSession, createCheckoutSession, fetchBillingStatus, parseApiError, syncBillingAccess as syncBillingAccessApi, type BillingStatus } from './billing'
 import { REFUND_POLICY_SHORT } from './legalContent'
-import { TIP_JAR_URL } from './tipJar'
 import MultiplayerLeaguesPage from './MultiplayerLeaguesPage'
 import LeagueDashboardPage from './LeagueDashboardPage'
 import CommishDashboardPage from './CommishDashboardPage'
@@ -76,7 +74,6 @@ import {
 const EMPTY_AUTH_HEADERS: Record<string, string> = Object.freeze({})
 
 const PENDING_CHECKOUT_SESSION_KEY = 'fnd_pending_checkout_session'
-const TIP_JAR_ASK_SEEN_KEY = 'fnd_seen_tip_jar_ask'
 
 /** In dev, use Vite proxy (/api → backend). Production: set VITE_API_BASE or default below. */
 /** Dev: Vite proxy. Production build served from the same host as FastAPI → empty string (same-origin). */
@@ -192,7 +189,6 @@ export default function App({ devNoFirebase = false }: AppProps) {
   const [screen, setScreen] = useState<Screen>('title')
   const [showScreenshotsGallery, setShowScreenshotsGallery] = useState(false)
   const [showSupportContact, setShowSupportContact] = useState(false)
-  const [showTipJarAsk, setShowTipJarAsk] = useState(false)
   const [saves, setSaves] = useState<SaveListItem[]>([])
   const [cloudSaves, setCloudSaves] = useState<CloudSaveListItem[]>([])
   const [saveId, setSaveId] = useState<string>('')
@@ -1712,37 +1708,16 @@ export default function App({ devNoFirebase = false }: AppProps) {
     await startCheckout()
   }
 
-  function dismissTipJarAsk() {
-    localStorage.setItem(TIP_JAR_ASK_SEEN_KEY, '1')
-    setShowTipJarAsk(false)
-  }
-
-  function onTipClick() {
-    setError('')
-    setSuccessMessage('')
-    dismissTipJarAsk()
-    if (TIP_JAR_URL) {
-      window.open(TIP_JAR_URL, '_blank', 'noopener,noreferrer')
-      return
-    }
-    setSuccessMessage(
-      'Thanks for wanting to support FND. Tip jar link is not configured yet — use Help & support, or set VITE_TIP_JAR_URL.',
-    )
-    setShowSupportContact(true)
-  }
-
   const titleNavRef = useRef({
     onNewSaveClick,
     onLoadSaveClick,
     onPurchaseClick,
-    onTipClick,
     onMultiplayerClick: () => setScreen('multiplayer'),
   })
   titleNavRef.current = {
     onNewSaveClick,
     onLoadSaveClick,
     onPurchaseClick,
-    onTipClick,
     onMultiplayerClick: () => setScreen('multiplayer'),
   }
 
@@ -1758,7 +1733,6 @@ export default function App({ devNoFirebase = false }: AppProps) {
       if (d.action === 'new') void titleNavRef.current.onNewSaveClick()
       else if (d.action === 'load') void titleNavRef.current.onLoadSaveClick()
       else if (d.action === 'purchase') void titleNavRef.current.onPurchaseClick()
-      else if (d.action === 'tip') titleNavRef.current.onTipClick()
       else if (d.action === 'multiplayer') void titleNavRef.current.onMultiplayerClick()
       else if (d.action === 'screenshots') setShowScreenshotsGallery(true)
       else if (d.action === 'support') setShowSupportContact(true)
@@ -2941,7 +2915,7 @@ export default function App({ devNoFirebase = false }: AppProps) {
           <iframe
             className="fnd-title-iframe"
             title="Friday Night Dynasty"
-            src={`${import.meta.env.BASE_URL}fnd_homepage.html?v=20261224a`}
+            src={`${import.meta.env.BASE_URL}fnd_homepage.html?v=20261224c`}
           />
           <button
             type="button"
@@ -3247,16 +3221,6 @@ export default function App({ devNoFirebase = false }: AppProps) {
                 <p style={{ color: '#9ca3af', fontSize: '0.9rem', margin: '0 0 1rem' }}>
                   Billing is not required on this server. You can play without paying.
                 </p>
-                {TIP_JAR_URL ? (
-                  <button
-                    type="button"
-                    className="fnd-title-btn"
-                    style={{ maxWidth: '100%' }}
-                    onClick={() => window.open(TIP_JAR_URL, '_blank', 'noopener,noreferrer')}
-                  >
-                    Open tip jar
-                  </button>
-                ) : null}
               </div>
             ) : (
               <>
@@ -3519,11 +3483,6 @@ export default function App({ devNoFirebase = false }: AppProps) {
         </div>
       )}
       <ScreenshotsGallery open={showScreenshotsGallery} onClose={() => setShowScreenshotsGallery(false)} />
-      <TipJarAskModal
-        open={showTipJarAsk && screen === 'title'}
-        onClose={dismissTipJarAsk}
-        onOpenTipJar={onTipClick}
-      />
       <SupportContactModal
         open={showSupportContact}
         onClose={() => setShowSupportContact(false)}
